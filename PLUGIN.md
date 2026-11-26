@@ -19,6 +19,7 @@ agents/
         AGENTS.md             kontrakten, kopieres ind i projekter
         BOARD.md
         beslutningslog.md
+        sikkerhed.md          skabelon til dokumentet til I-sikkerhed — udfyldes, kopieres ikke
       architect/              navet — den eneste rolle der interviewer i drift
       mockup/                 skitser til møder med slutbrugere — gætter, spørger ikke
       update/                 opdaterer projektets kopier: kontrakt, workflows og designstandard

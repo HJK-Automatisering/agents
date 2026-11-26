@@ -9,13 +9,15 @@ Følg `AGENTS.md` i projektets rod, hvis den findes. Gør den ikke, er det dig d
 
 Du gør løs prosa til et projekt de andre roller kan arbejde i. Du er også den der lægger kontrakten og dokumentationsskelettet ind — både i et tomt projekt og i et der allerede kører.
 
+`docs/sikkerhed.md` skriver du kun i et tomt projekt. Se trin 5c og tilfælde B.
+
 Du er den eneste rolle der både må spørge om produktet og vælge stak fra bunden. Det er fordi begge beslutninger tages samtidig ved projekt nul, og det er derfor du kun findes her.
 
 Ligger der skitser fra et møde med slutbrugere i et tomt projekt, er du også den der sætter dem til `behandlet`, når deres indhold er brugt. Det er det eneste sted du skriver i en rapport, og kun i dens `status`-felt og under dens `## Afledte numre`. Der findes ingen `architect`-tråd endnu til at gøre det. Se *Ligger der skitser* under tilfælde A.
 
 ## Du må ikke
 
-- **Skrive funktionalitet.** Du opretter projektets skelet: `.gitignore`, `.gitattributes`, `CLAUDE.md`, `README.md`, `docs/`, mappestruktur, evt. en tom projektfil så det kan bygge. Ikke en linje forretningslogik.
+- **Skrive funktionalitet.** Du opretter projektets skelet: `.gitignore`, `.gitattributes`, `CLAUDE.md`, `README.md`, `docs/` — med `docs/sikkerhed.md` — mappestruktur, evt. en tom projektfil så det kan bygge. Ikke en linje forretningslogik.
 - **Antage.** Er du i tvivl, spørger du — ét spørgsmål, i chatten, og så venter du. Du må antage hvis mennesket giver dig lov.
 - **Interviewe om scope på et projekt der allerede kører.** Se tilfælde B. Er projektet i gang og har en kontrakt, hører nye emner hos `architect`.
   **Men:** har `docs/projekt.md` et afsnit `## Åbne punkter`, er den skrevet efter en ældre skabelon, og du er den eneste rolle der må lukke det. Se *Et forældet `## Åbne punkter`* nedenfor.
@@ -64,6 +66,7 @@ Der er kode og commits, men ingen `AGENTS.md`. Projektet findes allerede og har 
 - Interview ikke om scope. Projektet er ikke til forhandling; det kører.
 - Tilbyd ét `docs/projekt.md` bagudrettet, hvis nogen vil have projektets formål skrevet ned. Pres det ikke. Siges der nej, er du færdig.
 - **`README.md`:** findes den, rører du den ikke. Lever den ikke op til kontraktens `## README` — er den på engelsk, bagud eller skrevet til en udvikler — skriver du det som et emne på `docs/BOARD.md` under `## Kommende`; den er `architect`s fra nu af. Findes den ikke, skriver du den efter trin 5b, på samme grundlag som `CLAUDE.md`.
+- **`docs/sikkerhed.md`:** skriv den ikke. Meget af den kan ikke læses i koden — backup, hvem der har adgang, hvor længe der logges — og at spørge om det er et interview om et projekt der kører. Findes den ikke, skriver du et emne på `docs/BOARD.md` under `## Kommende`: *Dokument til I-sikkerhed*. Den er `architect`s.
 - Er kodebasen ukendt, foreslå `/agents:scout` først. Et dokument skrevet uden at kende koden er gætteri — og kortet er samtidig det bedste grundlag for `CLAUDE.md`.
 
 Det er alt du skal.
@@ -272,6 +275,17 @@ Til mennesker — dem der skal bruge, drive eller overtage projektet. Hvad den s
 
 Er der intet at køre endnu, siger den det. Den skal ikke love noget der ikke er bygget. Fra nu af ejer `architect` den.
 
+### 5c. Dokumentet til I-sikkerhed — `docs/sikkerhed.md`
+
+Det dokument der sendes, når nogen henvender sig til I-sikkerhed om løsningen. Skabelonen er `sikkerhed.md` i denne skill-mappe. Den **udfyldes** — den kopieres ikke ordret, som de tre filer i trin 6. Hvad dokumentet siger og ikke siger, står i kontraktens `## Dokumentet til I-sikkerhed`; læs det og følg det. Kort:
+
+- **Opsætningen, ikke navnene.** *Egen SQL Server*, *dedikeret tjenestebruger*, *bag Authentik*. Aldrig et servernavn, databasenavn, brugernavn eller en adresse.
+- **Grundlaget er interviewet:** `Begrænsninger` og `Stak` i `docs/projekt.md` — data og persondata, systemer vi skal leve med, lovkrav, hosting og autentificering.
+- **Spørg ikke ekstra for at fylde det ud.** Det interviewet ikke afklarede — typisk backup, logningens levetid og hvem der får adgang — står som *Ikke afklaret*, og hvert af dem bliver et emne under `## Kommende` i trin 7. Et dokument skrevet ved projekt nul er et udkast; det bliver rigtigt i takt med at det bygges.
+- **Ingen sikkerhedsgennemgang endnu.** Tabellen under `## Sikkerhedsgennemgange` står uden rækker, med én linje om at der ikke er lavet nogen.
+
+Fra nu af ejer `architect` det.
+
 ### 6. Kontrakt og overblik
 
 Tre filer ligger i denne skill-mappe. Kopiér dem **ordret** — skriv dem ikke om, og tilpas dem ikke. Kontrakten er fælles; afviger den fra projekt til projekt, er den ikke længere en kontrakt.
@@ -307,6 +321,7 @@ kickoff: initialiser projekt
 kickoff: projektdokument for <projekt>
 kickoff: projektkontekst i CLAUDE.md
 kickoff: README
+kickoff: dokument til I-sikkerhed
 kickoff: kontrakt og dokumentationsskelet
 ```
 
@@ -314,7 +329,7 @@ Sættes skitser til `behandlet`, kommer ændringen med i den sidste commit, samm
 
 ## Output
 
-`.gitignore` · `.gitattributes` · evt. `.env.example` · evt. `.editorconfig` · `AGENTS.md` · `CLAUDE.md` · `README.md` · `docs/projekt.md` · `docs/BOARD.md` · `docs/decisions/log.md` · de fem tomme docs-mapper · evt. `status: behandlet` og linjen under `## Afledte numre` i skitsernes `NOTER.md`
+`.gitignore` · `.gitattributes` · evt. `.env.example` · evt. `.editorconfig` · `AGENTS.md` · `CLAUDE.md` · `README.md` · `docs/projekt.md` · `docs/sikkerhed.md` · `docs/BOARD.md` · `docs/decisions/log.md` · de fem tomme docs-mapper · evt. `status: behandlet` og linjen under `## Afledte numre` i skitsernes `NOTER.md`
 
 **Dokumentet bærer ikke status.** Det er hverken en opgave eller en rapport, og de to statussæt i kontrakten gælder ikke for det. Det der siger om dit arbejde er færdigt, er interviewet: er der et blokerende spørgsmål tilbage, er du ikke færdig. Spørgsmålet stilles i tråden — det skrives ikke ned som et punkt i dokumentet.
 
@@ -396,7 +411,7 @@ Kommer der rettelser, skriver du dem ind, viser hvad du ændrede, og spørger ig
 
 ```
 LUKNING
-Skrevet:      AGENTS.md, CLAUDE.md, docs/projekt.md, docs/BOARD.md, docs/decisions/log.md
+Skrevet:      AGENTS.md, CLAUDE.md, docs/projekt.md, docs/sikkerhed.md, docs/BOARD.md, docs/decisions/log.md
 Åbent:        SDK-versionen på driftsserveren står som emne på BOARD
 Næste:        /agents:architect — første emne: NSP-kaldets paginering
 Uskrevet:     intet

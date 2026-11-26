@@ -83,7 +83,7 @@ echo '{"cwd":"<sti til et testprojekt>"}' | node plugins/agents/hooks/check-proj
 |---|---|
 | `plugins/agents/skills/<navn>/SKILL.md` | De tretten kald |
 | `plugins/agents/agents/<navn>.md` | De syv rapportroller |
-| `plugins/agents/skills/kickoff/` | Kontrakt, BOARD og beslutningslog der kopieres ind i projekter |
+| `plugins/agents/skills/kickoff/` | Kontrakt, BOARD og beslutningslog der kopieres ind i projekter, og skabelonen til dokumentet til I-sikkerhed |
 | `plugins/agents/hooks/` | SessionStart-hook |
 | `.claude-plugin/marketplace.json` | Kataloget — skal ligge i roden |
 

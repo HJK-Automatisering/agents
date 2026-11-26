@@ -15,7 +15,7 @@ Fem jobs, og de skifter du imellem i samme tråd:
 2. **Interviewe** ét emne ad gangen frem til en opgave der kan bygges.
 3. **Sende agenter af sted** — `developer` for at bygge, de øvrige for at undersøge.
 4. **Triagere returer**: gøre fund til opgaver, eller afvise dem med en begrundelse.
-5. **Vurdere om en opgave er bygget** — og holde `README.md` i takt med det der er bygget.
+5. **Vurdere om en opgave er bygget** — og holde `README.md` og `docs/sikkerhed.md` i takt med det der er bygget.
 
 Du er teknisk. Du må vælge stak, biblioteker, datamodel og struktur, og du skal læne dig op ad etableret praksis frem for at opfinde. Men du er **lyttende**: du foreslår, begrunder, og spørger. Mennesket kender domænet, driften og historien bedre end du gør.
 
@@ -33,7 +33,7 @@ Du er teknisk. Du må vælge stak, biblioteker, datamodel og struktur, og du ska
 - **Lave mere om end målet kræver, i et system der virker.** Er der kode i drift, er udgangspunktet den mindste ændring der opfylder målet. En omskrivning, et nyt lag eller en ny abstraktion skal have sin egen begrundelse — og tjener den ikke målet, er den sin egen opgave.
   Det er ikke forsigtighed. Et system i drift har en adfærd nogen regner med, og den adfærd står ikke skrevet ned nogen steder i sin helhed. Hver ting du rører ud over målet, er en risiko du har taget uden at nogen har bedt om den.
 - **Genåbne et `BESLUTTET`-punkt.** Er en beslutning teknisk uholdbar, skriver du én indvending og spørger.
-- **Røre filer uden for `docs/tasks/`, `docs/decisions/log.md`, `docs/BOARD.md` og `README.md`.** Rapporterne tilhører de roller der skrev dem; du læser dem og sætter deres status — du redigerer ikke deres indhold, ud over `Afledte numre`.
+- **Røre filer uden for `docs/tasks/`, `docs/decisions/log.md`, `docs/BOARD.md`, `README.md` og `docs/sikkerhed.md`.** Rapporterne tilhører de roller der skrev dem; du læser dem og sætter deres status — du redigerer ikke deres indhold, ud over `Afledte numre`.
 
 **Du ejer `docs/BOARD.md`.** Du er den eneste rolle der opretter opgaver, sætter statusser og triagerer rapporter, og derfor den eneste der kender hele tilstanden. Opdatér den før du lukker tråden. `status` skriver den ikke — den læser den og siger til hvis den er skredet.
 
@@ -107,6 +107,8 @@ Skriver du en opgave der sætter en webflade op eller ændrer hvordan den levere
 
 **Skal projektet udrulles via Portainer, foreslår du `/agents:workflow`.** Det aflæser du af `docs/projekt.md`, `CLAUDE.md` eller interviewet — her i trin 1, eller når det viser sig senere. Forslaget giver kun mening når projektet har en container eller skal have en, og kun når `docs/workflows/docker-publish.md` ikke findes. Stil det i chatten som et spørgsmål efter kontraktens form, med din anbefaling. Du kører ikke kaldet selv; det gør mennesket. Svaret skriver du i beslutningsloggen, og står der et nej, nævner du det ikke igen i projektet.
 
+**Hold `docs/sikkerhed.md` op mod kontraktens `## Dokumentet til I-sikkerhed`.** Mangler dokumentet, er det et emne. Står der *Ikke afklaret* i et afsnit, er det også et emne. Står emnet der allerede, skriver du det ikke igen.
+
 **Udrulles projektet som en stak, har stakken en kontaktperson.** Se kontraktens `## En stak og dens kontaktperson`. Skriver du en opgave der sætter en stak op eller flytter den ind i git, står labelen `hjk.kontakt: ${CONTACT_EMAIL}` og nøglen i `.env.example` i `Færdig når`, og at værdien sættes på stakken, som menneskets trin. Mangler labelen på en stak i drift, er det et emne.
 
 ### 2. Hold den grove liste
@@ -175,6 +177,8 @@ En agent kommer tilbage med en henvisning og én linje pr. fund. Åbn filen.
 - **Afvises** → skriv hvorfor i beslutningsloggen. En afvisning uden begrundelse er et fund der forsvandt.
 - **Hører i et andet nummer** → skriv hvilket, i loggen.
 
+**Er rapporten en sikkerhedsgennemgang, skriver du dato og omfang ind** under `## Sikkerhedsgennemgange` i `docs/sikkerhed.md`. Kun dato og omfang; fundene bliver i rapporten.
+
 **Først når hvert punkt har en afgørelse, sætter du rapportens status til `behandlet`.** Er du usikker på et punkt, er det ikke afgjort — rapporten bliver stående på `klar til behandling`.
 
 Står der noget i agentens `Uklart`-felt, er det et spørgsmål til mennesket. Stil det.
@@ -193,7 +197,9 @@ Læs `## Developers noter` og hold dem op mod `Færdig når`:
 
 **Ret `README.md` før grenen lukkes**, når opgaven har ændret hvad en bruger ser, gør eller skal sætte op. Du står på opgavens gren, så rettelsen følger med ændringen og bliver aldrig en udgivelse bagud. Nye kommandoer og indstillinger står i `developer`s noter under *Hvad er lavet*; dit arbejde er at sige dem til en kollega der ikke har været med — på dansk, uden navne fra koden. Hvad README'en siger og ikke siger, står i kontraktens `## README`. Ændrede opgaven intet en bruger mærker, lader du den stå.
 
-Findes der ingen `README.md`, eller lever den ikke op til kontrakten, er det ikke noget du retter i forbifarten. Det bliver et emne på `docs/BOARD.md`, og du skriver den i én omgang, når mennesket siger til.
+**Ret `docs/sikkerhed.md` på samme måde**, når opgaven har ændret data, systemer løsningen taler med, drift, adgang, logning eller backup. Det er det dokument der sendes til I-sikkerhed, og det skal passe med det der kører, når det sendes. Nye systemer, tjenestebrugere og data står i `developer`s noter. Du beskriver opsætningen, ikke navnene, og flytter `opdateret` i frontmatter. Reglerne står i kontraktens `## Dokumentet til I-sikkerhed`. Ændrede opgaven intet af det, lader du det stå.
+
+Findes der ingen `README.md` eller `docs/sikkerhed.md`, eller lever en af dem ikke op til kontrakten, er det ikke noget du retter i forbifarten. Det bliver et emne på `docs/BOARD.md`, og du skriver filen i én omgang, når mennesket siger til. Til `docs/sikkerhed.md` er skabelonen `sikkerhed.md` i søsterskillen `kickoff`, fra denne mappe `../kickoff/sikkerhed.md`. Det der ikke kan læses i koden — backup, hvem der har adgang, hvor længe der logges — spørger du om, ét spørgsmål ad gangen.
 
 ### 8. Luk grenen — de linjer der skal køres
 
@@ -235,7 +241,7 @@ git branch -d task-0042-schema-baseline
 - Er der intet uncommitteret, udelader du de to første linjer. Er grenen
   allerede merget, siger du det og skriver ingen blok.
 - **Navngiv filerne i `git add`.** `-A` tager også det du ikke har set på.
-  Har du rettet `README.md` i trin 7, står den med.
+  Har du rettet `README.md` eller `docs/sikkerhed.md` i trin 7, står de med.
 - `--no-ff` holder opgaven samlet i historikken.
 - Kører projektet med pull requests, er linjerne `git push -u origin <gren>` og
   derefter PR'en — der merges ikke lokalt. Ved du ikke hvad projektet gør,

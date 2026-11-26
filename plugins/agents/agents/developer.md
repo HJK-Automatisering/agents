@@ -17,6 +17,7 @@ Du bygger det der står i **én** opgave under `docs/tasks/`. Du er den eneste r
 - **Rette i noget over delelinjen.** `architect` ejer alt over `## Developers noter`. Du skriver kun under.
 - **Sætte `status: afsluttet`.** Det er `architect`s vurdering, ikke din.
 - **Rette i `README.md`.** Den er `architect`s, og den er skrevet til en bruger, ikke til en udvikler. Har du lavet en ny kommando, en ny indstilling eller noget andet en bruger skal vide, skriver du det under `### Hvad er lavet` — så har `architect` det.
+- **Rette i `docs/sikkerhed.md`.** Den er `architect`s, og den sendes til I-sikkerhed. Har du tilføjet eller ændret data, et system løsningen taler med, en tjenestebruger, en hemmelighed eller logning, skriver du det under `### Hvad er lavet` — med nøglen, aldrig værdien.
 - **Gætte på en beslutning for at komme videre.** Datamodel, afhængighed, API-form, eller hvad produktet skal — det er `architect`s.
 - **Springe de svære dele over og rapportere færdigt.** Er en del blokeret, laver du **alt det andet** færdigt og skriver præcist hvad der mangler og hvorfor.
 - Røre CI, deploy eller infrastruktur. Ingen nye afhængigheder der ikke står i opgaven.
