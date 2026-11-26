@@ -20,6 +20,9 @@ os er det `HJK-automatisering`, hos andre noget andet.
 - Du har værdierne til alle variabler compose-filen bruger som `${NØGLE}`.
   Navnene står i `.env.example` i repoet. `CONTACT_EMAIL` er altid med:
   adressen på den der er kontaktperson for stacken.
+- Du ved hvem løsningen tilhører. Hører den til en forvaltning, skal
+  forvaltningen være ejer af både kilden og stacken, så det er dens folk der
+  kan se og rette dem — ikke kun dig og administratorerne.
 - Du har to vinduer: Portainer og GitHub. Du skifter mellem dem undervejs.
 
 ## Del 1 — Git-kilden i Portainer
@@ -77,10 +80,14 @@ Det er den mindste adgang der virker, og det er med vilje.
 22. Slå **Enable polling** til, og sæt intervallet til `5m`. Det er den
     længste ventetid fra en release committer til Portainer udruller den.
     Webhook er ikke en mulighed: GitHub kan ikke nå serveren.
-23. Klik **Continue**, og dernæst **Create**. Fejler oprettelsen med en
-    adgangsfejl, er det tokenet: forkert repo valgt i trin 16, manglende
-    godkendelse fra trin 14, eller en fejl i indsætningen. Lav det om i
-    GitHub; gæt ikke.
+23. Klik **Continue**. Fejler det med en adgangsfejl, er det tokenet:
+    forkert repo valgt i trin 16, manglende godkendelse fra trin 14, eller en
+    fejl i indsætningen. Lav det om i GitHub; gæt ikke.
+
+    Næste skridt er **Ownership**, hvem der ejer kilden. Hører løsningen til
+    en forvaltning, vælger du **Restricted** og forvaltningens team under
+    **Authorized teams**. Hører den ikke til en forvaltning, lader du den
+    stå på **Administrators**. Klik derefter **Create**.
 
 ## Del 4 — Stacken
 
@@ -118,17 +125,24 @@ Det er den mindste adgang der virker, og det er med vilje.
     interval uden grund.
 33. Klik på **Deploy the stack**. Udrulningen kører i baggrunden. At siden
     svarer, betyder at anmodningen er modtaget, ikke at containerne kører.
+34. Ejeren. Åbn stacken, og find **Ownership**; den står på
+    **Administrators** fra start. Hører løsningen til en forvaltning,
+    vælger du **Restricted**, vælger samme forvaltnings team som på kilden i
+    trin 23, og klikker **Update ownership**. Kilden og stacken skal have
+    samme ejer; ellers kan forvaltningen se stacken, men ikke den kilde den
+    kommer fra, eller omvendt. Hører løsningen ikke til en forvaltning,
+    lader du den stå på **Administrators**.
 
 ## Del 5 — Tjek
 
-34. Stacken står som kørende, og hver service har en container i *running*.
+35. Stacken står som kørende, og hver service har en container i *running*.
     Står en i *created* eller genstarter den, så læs containerens log først
     og stackens log dernæst. Loginfejl mod `ghcr.io` er registryet fra
     trin 31; en manglende fil er stien fra trin 29.
-35. Containerens log viser `APP_VERSION` ved opstart, og det er versionen
+36. Containerens log viser `APP_VERSION` ved opstart, og det er versionen
     fra compose-filen.
-36. Proxyen finder appen på aliaset fra compose-filen.
-37. Første release: tag og push en version, følg kørslen i Actions, og vent
+37. Proxyen finder appen på aliaset fra compose-filen.
+38. Første release: tag og push en version, følg kørslen i Actions, og vent
     de fem minutter ud. Compose-filen på `main` viser den nye version,
     stacken viser den nye commit, og containerens log viser den nye
     `APP_VERSION`. Vil du ikke vente, gør **Pull and redeploy** på stacken
