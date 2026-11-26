@@ -1,7 +1,7 @@
 ---
 nummer: task-0030
 titel: Et projekt har intet dokument at sende, når nogen henvender sig til I-sikkerhed
-status: i-gang
+status: afsluttet
 kilde: interview
 oprettet: 2026-11-26
 ---
