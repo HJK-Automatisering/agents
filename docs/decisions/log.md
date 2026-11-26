@@ -10,6 +10,7 @@ Her hører også **afvisninger**: et fund der ikke bliver en opgave, skal have s
 
 | Dato | Nr. | Beslutning | Begrundelse | Rolle |
 |---|---|---|---|---|
+| 2026-11-26 | — | Repoets egen kontrakt er opdateret fra version 29 til 30 | Kopien var ordret version 29 uden afvigelser, efterprøvet med diff, og er nu identisk med skabelonen. Nyt er afsnittet om dokumentet til I-sikkerhed, `docs/sikkerhed.md`. Repoet har intet sådant dokument; det er ikke en forskel i strukturen, og om repoet skal have et, er et emne. Committes på sin egen gren og merges lokalt, som ved version 29. Mennesket bad om det | architect |
 | 2026-11-26 | task-0030 | `kontrakt-version` bumpet 29 → 30, og plugin'et udgives som 1.10.0 | Svar fra mennesket. Kontrakten har en ny regel; uden bump får projekterne den ikke. Minor efter tabellen i `PLUGIN.md` | architect |
 | 2026-11-26 | task-0030 | Opgaven er bygget og sat afsluttet | Mennesket har merget grenen lokalt og pushet. Alle punkter i `Færdig når` holder, og kontrollen var grøn bortset fra den ventede advarsel om `kontrakt-version` | architect |
 | 2026-11-26 | task-0030 | `kontrakt-version` bumpes ikke på grenen. 29 → 30 tilbydes mennesket, og `AGENTS.md` i roden følger efter med `/agents:update` | Et bump er menneskets beslutning, som ved task-0029 | architect |

@@ -29,6 +29,7 @@ eller nummeret på den rapport opgaven kom af.>
 
 | Emne |
 |---|
+| Dokument til I-sikkerhed for dette repo, eller afvis det som ikke relevant |
 
 <Den grove liste: hvad architect kan se der skal laves. **Ingen numre.**
 Et emne får først et nummer når interviewet har gjort det udførbart —
