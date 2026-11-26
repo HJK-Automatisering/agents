@@ -136,8 +136,8 @@ Den finder selv ud af hvad der mangler: er projektet tomt, kører den hele inter
 
 | Kald | Kører | Laver | Svarer til |
 |---|---|---|---|
-| `/agents:kickoff` | din tråd | Projektets dokument, `.gitignore`, `CLAUDE.md`, den første `README.md`, kontrakten | dig |
-| `/agents:architect` | **din tråd** | Opgaverne. Sender alle andre af sted. Holder `README.md` i takt med det der er bygget | dig |
+| `/agents:kickoff` | din tråd | Projektets dokument, `.gitignore`, `CLAUDE.md`, den første `README.md` og det første dokument til I-sikkerhed, kontrakten | dig |
+| `/agents:architect` | **din tråd** | Opgaverne. Sender alle andre af sted. Holder `README.md` og dokumentet til I-sikkerhed i takt med det der er bygget | dig |
 | `/agents:developer` | eget vindue | Koden, plus noter i opgavefilen | `architect` |
 | `/agents:tester` | eget vindue | Rapport: holder sammenhængen | `architect` |
 | `/agents:security` | eget vindue | Rapport: huller og logiske fejl | `architect` |
@@ -332,6 +332,16 @@ For koden:
 - Én gren pr. opgave — `task-0042-schema-baseline` — én commit pr. afsluttet enhed, beskeder på dansk med nummeret foran.
 - **Rollerne committer. Merge og push kræver dit ja hver gang.** `architect` viser linjerne og spørger; ingen anden rolle rører dem. Næste tråd læser arbejdstræet på din maskine og har ikke brug for et push. `status` siger hvor mange commits der ligger upushet.
 - **Ingen rolle ændrer et versionsnummer uopfordret.** `architect` foreslår det ved en reel udgivelse og kører det efter dit ja; de øvrige roller rører det aldrig.
+
+## Dokumentet til I-sikkerhed
+
+Hvert projekt har `docs/sikkerhed.md`: det dokument du sender, når du henvender dig til I-sikkerhed om løsningen. Det siger hvad løsningen gør, hvilke data den rører, hvilke systemer den taler med, hvor den kører, hvem der har adgang, hvad der logges, hvordan der tages backup, og hvornår den sidst er gennemgået for sikkerhed.
+
+**Det beskriver opsætningen, ikke navnene.** Der står *egen SQL Server*, *egen stak i Portainer* og *dedikeret tjenestebruger med læseadgang* — aldrig et servernavn, et databasenavn, en bruger eller en adresse. Det er samme regel som for alt andet i repoet. Spørger I-sikkerhed efter et navn, svarer du dem direkte. Fund fra sikkerhedsgennemgangene står heller ikke i dokumentet; de bliver i `docs/securities/`.
+
+`/agents:kickoff` skriver den første udgave, når et nyt projekt sættes op. Det interviewet ikke afklarede, står som *Ikke afklaret* og kommer på listen over kommende arbejde. Derefter holder `/agents:architect` dokumentet ajour, når en opgave ændrer data, systemer, drift, adgang, logning eller backup, og `/agents:security` melder det som et fund før en udrulning, hvis dokumentet ikke passer.
+
+I et projekt der kørte før dokumentet fandtes, kommer det på listen over kommende arbejde. `architect` skriver det sammen med dig, når du siger til, og spørger om det der ikke kan læses i koden.
 
 ## Workflows
 

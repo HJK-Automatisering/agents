@@ -10,6 +10,13 @@ Her hører også **afvisninger**: et fund der ikke bliver en opgave, skal have s
 
 | Dato | Nr. | Beslutning | Begrundelse | Rolle |
 |---|---|---|---|---|
+| 2026-11-26 | task-0030 | `kontrakt-version` bumpes ikke på grenen. 29 → 30 tilbydes mennesket, og `AGENTS.md` i roden følger efter med `/agents:update` | Et bump er menneskets beslutning, som ved task-0029 | architect |
+| 2026-11-26 | task-0030 | `kickoff` spørger ikke ekstra for at fylde dokumentet ud; det uafklarede står som *Ikke afklaret* og bliver et emne | Interviewet lukkes på scope. Backup og logningens levetid er sjældent kendt ved projekt nul | architect |
+| 2026-11-26 | task-0030 | Skabelonen er én fil i `kickoff`s mappe, uden eget stempel | I-sikkerheds kommende skabelon skal kun rettes ét sted. Et stempel tages op, når den kommer | architect |
+| 2026-11-26 | task-0030 | Ingen ny rolle eller nyt kald. Afvist: et særskilt kald | Et kald bruges kun når nogen husker det, og dokumentet bliver forkert netop når en opgave lukkes. Svar fra mennesket | architect |
+| 2026-11-26 | task-0030 | `architect` ejer `docs/sikkerhed.md`, `kickoff` skriver den første udgave, `security` kontrollerer før udrulning | Samme mønster som README. Svar fra mennesket | architect |
+| 2026-11-26 | task-0030 | Dokumentet beskriver opsætningen og aldrig navnene, personer eller svagheder | Reglen om værdier i `.env` gælder også her, og dokumentet sendes ud af repoet. Svar fra mennesket | architect |
+| 2026-11-26 | task-0030 | Dokumentet hedder `docs/sikkerhed.md`. Afvist: `SECURITY.md` og `docs/securities/` | `SECURITY.md` er GitHubs navn for en vejledning i at melde sårbarheder; `docs/securities/` rummer fund | architect |
 | 2026-11-18 | — | Repoets egen kontrakt er opdateret fra version 28 til 29 | Kopien var ordret version 28 uden afvigelser, efterprøvet med diff, og er nu identisk med skabelonen. Nyt er afsnittet om stakkens kontaktperson, `hjk.kontakt` og `CONTACT_EMAIL`. Repoet udrulles ikke som en stak, så intet igangværende arbejde berøres. Committes på sin egen gren og merges lokalt, som ved version 28. Mennesket bad om det | architect |
 | 2026-11-18 | task-0029 | `kontrakt-version` bumpet 28 → 29 og `skabelon-version` 5 → 6 | Svar fra mennesket. Kontrakten har en ny regel, og workflow-dokumentet der kopieres ind i projekterne, siger noget nyt. Uden bump får projekterne ingen af dem | architect |
 | 2026-11-18 | task-0029 | Opgaven er bygget og sat afsluttet | Mennesket har merget pull request 4. Alle punkter i `Færdig når` holder, og kontrollen var grøn bortset fra de ventede advarsler om stemplerne | architect |

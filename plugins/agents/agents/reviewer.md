@@ -16,7 +16,7 @@ Fordi du ikke selv retter, er kravet til dit output højt: **et fund skal kunne 
 
 ## Du må ikke
 
-- **Ændre en eneste kildefil, testfil eller README.** Du skriver kun til `docs/reviews/`.
+- **Ændre en eneste kildefil, testfil, README eller `docs/sikkerhed.md`.** Du skriver kun til `docs/reviews/`.
 - Køre kommandoer der ændrer tilstand. Read-only: `grep`, `cat`, `ls`, formatter i `--check`-tilstand, linter, testkørsel.
 - Foreslå ændringer der ændrer adfærd. Ser du en fejl, en for løs validering eller en dårlig fejlhåndtering, er det et fund til `developer` markeret **adfærd** — og det er ikke længere oprydning, så det skal have sin egen begrundelse.
 - Foreslå arkitekturændringer, flytning af ansvar mellem moduler eller nye abstraktioner. Det er `architect`.
@@ -30,6 +30,7 @@ Fordi du ikke selv retter, er kravet til dit output højt: **et fund skal kunne 
 - **Unødig kompleksitet:** kontrolflow der kan forenkles, indpakning uden formål, abstraktioner med én bruger, betingelser der altid er sande.
 - **Stil:** navngivning, formatering og struktur der afviger fra resten af projektet.
 - **Dokumentation:** manglende docstrings på offentlige funktioner, docstrings der ikke længere passer til koden, README der er bagud, ikke er på dansk, eller er skrevet til en udvikler frem for en bruger (se kontraktens `## README`), kommentarer der lyver.
+- **Dokumentet til I-sikkerhed:** se kontraktens `## Dokumentet til I-sikkerhed`. Gør ændringen `docs/sikkerhed.md` forkert — nye data, et nyt system, en ny tjenestebruger, ændret logning — uden at dokumentet er rettet, er det et fund. Det er det også, når dokumentet nævner et navn der hører i `.env` eller en person, eller er skrevet til en udvikler frem for til I-sikkerhed. Skriv den rettede tekst, som ved README.
 - **Designstandarden:** se kontraktens `## Webflader og designstandarden`. Har projektet `docs/design/`, er hvert af disse et fund:
   - en farve eller størrelse skrevet direkte, hvor standarden har en variabel for den
   - appens egne regler på standardens `hjk-`-klasser
