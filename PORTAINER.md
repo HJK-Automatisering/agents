@@ -20,9 +20,12 @@ os er det `HJK-automatisering`, hos andre noget andet.
 - Du har værdierne til alle variabler compose-filen bruger som `${NØGLE}`.
   Navnene står i `.env.example` i repoet. `CONTACT_EMAIL` er altid med:
   adressen på den der er kontaktperson for stacken.
-- Du ved hvem løsningen tilhører. Hører den til en forvaltning, skal
-  forvaltningen være ejer af både kilden og stacken, så det er dens folk der
-  kan se og rette dem — ikke kun dig og administratorerne.
+- Du ved hvem der skal vedligeholde løsningen. Ejeren i Portainer er ikke
+  en mærkat; den bestemmer hvem der overhovedet kan se, rette og genudrulle
+  kilden og stacken. Står ejeren på **Administrators**, er det kun
+  Portainers administratorer, og så er vedligeholdet deres. Hører løsningen
+  til en forvaltning, er det forvaltningen der vedligeholder den, og så
+  skal forvaltningens team eje både kilden og stacken.
 - Du har to vinduer: Portainer og GitHub. Du skifter mellem dem undervejs.
 
 ## Del 1 — Git-kilden i Portainer
@@ -84,10 +87,12 @@ Det er den mindste adgang der virker, og det er med vilje.
     forkert repo valgt i trin 16, manglende godkendelse fra trin 14, eller en
     fejl i indsætningen. Lav det om i GitHub; gæt ikke.
 
-    Næste skridt er **Ownership**, hvem der ejer kilden. Hører løsningen til
-    en forvaltning, vælger du **Restricted** og forvaltningens team under
-    **Authorized teams**. Hører den ikke til en forvaltning, lader du den
-    stå på **Administrators**. Klik derefter **Create**.
+    Næste skridt er **Ownership**: hvem der skal vedligeholde kilden. Hører
+    løsningen til en forvaltning, vælger du **Restricted** og
+    forvaltningens team under **Authorized teams**. Lad den kun stå på
+    **Administrators**, hvis det er Portainers administratorer der skal
+    vedligeholde løsningen; ingen andre kan så rette kilden. Klik derefter
+    **Create**.
 
 ## Del 4 — Stacken
 
@@ -125,13 +130,13 @@ Det er den mindste adgang der virker, og det er med vilje.
     interval uden grund.
 33. Klik på **Deploy the stack**. Udrulningen kører i baggrunden. At siden
     svarer, betyder at anmodningen er modtaget, ikke at containerne kører.
-34. Ejeren. Åbn stacken, og find **Ownership**; den står på
-    **Administrators** fra start. Hører løsningen til en forvaltning,
+34. Ejeren, altså hvem der skal vedligeholde stacken. Åbn stacken, og find
+    **Ownership**; den står på **Administrators** fra start. Hører løsningen til en forvaltning,
     vælger du **Restricted**, vælger samme forvaltnings team som på kilden i
     trin 23, og klikker **Update ownership**. Kilden og stacken skal have
     samme ejer; ellers kan forvaltningen se stacken, men ikke den kilde den
-    kommer fra, eller omvendt. Hører løsningen ikke til en forvaltning,
-    lader du den stå på **Administrators**.
+    kommer fra, eller omvendt. Lad den kun stå på **Administrators**, hvis
+    det er Portainers administratorer der skal vedligeholde stacken.
 
 ## Del 5 — Tjek
 
