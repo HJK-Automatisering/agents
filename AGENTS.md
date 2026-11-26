@@ -823,6 +823,8 @@ Nogle projekter afviger bevidst fra det ovenstående. Afvigelser skrives **her**
 
 Er afsnittet tomt, gælder kontrakten som den står. Ser du en praksis i projektet der modsiger kontrakten og ikke står her, er det ikke en afvigelse — det er en fejl, og du siger det.
 
+- `## Dokumentet til I-sikkerhed`: repoet har intet `docs/sikkerhed.md` — det er et plugin af markdown og én hook, kører ingen løsning, rører ingen data og udrulles ikke. Besluttet 2026-11-26.
+
 ## Sprog og stil
 
 - **Dansk:** dokumenter, fund, beslutninger, commit-beskeder, og alt du siger til mennesket.
