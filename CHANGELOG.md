@@ -26,6 +26,39 @@ om en genstart af klienten før den nye udgave er i brug.
 
 ---
 
+## 1.10.0
+
+Kontrakten er bumpet fra version 29 til 30. **Kør `/agents:update` i hvert
+projekt.**
+
+### Et dokument til I-sikkerhed i hvert projekt
+
+Hvert projekt får `docs/sikkerhed.md`: det dokument der sendes, når nogen
+henvender sig til I-sikkerhed om løsningen. Det siger hvad løsningen gør, hvilke
+data den rører, hvilke systemer den taler med, hvor den kører, hvem der har
+adgang, hvad der logges, hvordan der tages backup, og hvornår den sidst er
+gennemgået for sikkerhed.
+
+Kontrakten har et nyt afsnit, `## Dokumentet til I-sikkerhed`. Dokumentet
+beskriver opsætningen, ikke navnene: *egen SQL Server*, *egen stak i Portainer*,
+*dedikeret tjenestebruger*. Det nævner aldrig servere, databaser, brugere,
+adresser, personer eller svagheder. Et afsnit uden svar står som *Ikke
+afklaret* og bliver et emne.
+
+`kickoff` skriver den første udgave i et nyt projekt ud fra interviewet.
+Derefter ejer `architect` dokumentet og retter det, før en opgaves gren lukkes,
+når opgaven har ændret data, systemer, drift, adgang, logning eller backup.
+`developer` skriver ændringerne i sine noter, og `reviewer` og `security`
+melder det, når dokumentet mangler eller ikke passer.
+
+**I et projekt der allerede kører**, opretter `/agents:update` ikke dokumentet.
+`architect` gør det til et emne og skriver det sammen med dig, når du siger til.
+
+Skabelonen ligger i `plugins/agents/skills/kickoff/sikkerhed.md`. Kommer der en
+skabelon fra I-sikkerhed, er det den fil der rettes.
+
+---
+
 ## 1.9.0
 
 Kontrakten er bumpet fra version 28 til 29, og `docker-publish` fra
