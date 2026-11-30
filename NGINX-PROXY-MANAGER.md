@@ -10,7 +10,7 @@ det hele. Begge forudsætter at `PORTAINER.md` er fulgt til ende.
 ## Rækkefølgen
 
 1. **`PORTAINER.md`** — stacken kører. Appen har et alias på netværket
-   `nginx-proxy-manager_default` og ingen `ports:`.
+   `proxy` og ingen `ports:`.
 2. **`AUTHENTIK.md`** — udbyderen, applikationen, gruppen, bindingen og
    outposten.
 3. **Denne guide** — nøglen, proxy-værten og tjekket.
@@ -29,11 +29,11 @@ indtaster det. Skriv det aldrig i et repo.
 |---|---|
 | `<app>` | Appens navn, det samme som repoet og stacken hedder, som i `PORTAINER.md` |
 | `<adresse>` | Den adresse brugerne skal åbne appen på, uden `https://`. Samme som i `AUTHENTIK.md` |
-| `<alias>` | Appens alias på `nginx-proxy-manager_default`, fra compose-filen |
+| `<alias>` | Appens alias på `proxy`, fra compose-filen |
 | `<port>` | Den port appen lytter på inde i containeren |
 | `<nøglens navn>` | Navnet på den variabel appen læser nøglen fra. Det står i appens `.env.example` |
 | `<nøglen>` | Selve nøglen, fra del 1. Står på stacken og i proxy-værten, ingen andre steder |
-| `<authentik-server>` | Navnet Authentiks servercontainer har på `nginx-proxy-manager_default` |
+| `<authentik-server>` | Navnet Authentiks servercontainer har på `proxy` |
 | `<authentik-adresse>` | Adressen på jeres Authentik, uden `https://`. Bruges kun hvis Authentik ikke er på proxyens netværk |
 | `<en anden sti i appen>` | En side eller fil i appen ud over forsiden, fx et stylesheet. Bruges i tjekket |
 | `<en bruger i gruppen>` | Brugernavnet på en der må komme ind. Bruges i tjekket, for at se at et forfalsket navn ikke hjælper |
@@ -41,7 +41,7 @@ indtaster det. Skriv det aldrig i et repo.
 
 ## Hvorfor appen skal have en nøgle fra proxyen
 
-Netværket `nginx-proxy-manager_default` er delt. Alle stakke bag proxyen ligger
+Netværket `proxy` er delt. Alle stakke bag proxyen ligger
 på det, og enhver container på det kan kalde appen direkte på `<alias>` — uden
 om proxyen og uden om Authentik.
 
@@ -254,7 +254,7 @@ uden et internt portnummer.
 
 **`location /outpost.goauthentik.io` er Authentiks egne adresser.** De skal
 kunne nås uden login; det er dem login sker igennem. `<authentik-server>` er
-Authentiks servercontainer på `nginx-proxy-manager_default`, og `9000` er den
+Authentiks servercontainer på `proxy`, og `9000` er den
 port Authentik svarer på inde på netværket. Kører Authentik et andet sted, så
 lad linjen pege på dens adresse i stedet:
 
@@ -405,7 +405,7 @@ skal ind eller ud* i `AUTHENTIK.md`.
 | Containeren genstarter, og loggen siger at nøglen ikke er sat | `<nøglens navn>` mangler på stacken eller er tom. Del 1 |
 | `502 Bad Gateway` efter login | Containeren kører ikke, eller *Forward Hostname / IP* og *Forward Port* er ikke `<alias>` og `<port>`. Del 2 |
 | Tjekket uden nøgle svarer `200` | Appen tjekker ikke nøglen, og enhver container på netværket kan nå den. Det kan ikke rettes i proxyen. Appen skal opfylde *Det appen selv skal gøre*; stop stacken i Portainer indtil den gør |
-| Tjekket uden nøgle svarer `000` | Proxyens container kan ikke nå `<alias>` på `<port>`. Forkert alias eller port, eller appen er ikke på `nginx-proxy-manager_default` |
+| Tjekket uden nøgle svarer `000` | Proxyens container kan ikke nå `<alias>` på `<port>`. Forkert alias eller port, eller appen er ikke på `proxy` |
 | Tallet fra `wc -l` er steget, eller loggen fandtes ikke i trin 19 og findes i trin 21 | `access_log off;` mangler i en af de tre `location`-blokke. Del 4, og klik **Save** igen |
 | Proxy-værten står som *Offline* | Nginx Proxy Manager har afvist konfigurationen i *Advanced*. Se efter stavefejl og manglende `;` |
 

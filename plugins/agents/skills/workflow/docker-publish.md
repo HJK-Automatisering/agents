@@ -1,6 +1,6 @@
 ---
 navn: docker-publish
-skabelon-version: 6
+skabelon-version: 7
 formål: Linter compose-filen, bygger og signerer et container-image til GitHub Packages når der pushes et versionstag, og skriver den nye version ind i compose-filen på main så Portainer udruller den
 foreslå-ja-når: projektets dokument siger at projektet leveres som container-image eller kører på en Docker- eller Portainer-vært
 filer:
@@ -140,8 +140,8 @@ Exit-koden er `0` uden fejl (advarsler tillades), `1` ved fejl og `2` ved forker
 | `logging` | `logging.options.max-size` eller `max-file` mangler |
 | `ports` | `ports:` findes. Al adgang går via Nginx Proxy Manager |
 | `container-name` | `container_name` findes. Navnet kolliderer på tværs af stacks |
-| `eksternt-netvaerk` | et netværk med `external: true` er ikke `nginx-proxy-manager_default` |
-| `alias` | en service på `nginx-proxy-manager_default` mangler et netværksalias. Ingen krav til aliasets form |
+| `eksternt-netvaerk` | et netværk med `external: true` er ikke `proxy`. Proxyens gamle navn `nginx-proxy-manager_default` fejler på hver linje, hvor det står — netværket på topniveau, et `name:`, der peger på det, og hver services henvisning — og beskeden siger, at det rettes til `proxy` |
+| `alias` | en service på `proxy` mangler et netværksalias. Ingen krav til aliasets form |
 | `unoedigt-netvaerk` | et netværk stacken selv opretter, har kun én service på sig. Det gælder også `default`, som en service står på, når den ikke har `networks:` eller `network_mode`. Hvert netværk optager et adresseområde på værten, og der er kun plads til omkring 31. Står servicen på andre netværk, fjernes det overflødige; står den kun på det ene, sættes `network_mode: bridge` |
 
 `environment:` tjekkes i både mapping-form (`NØGLE: ${NØGLE}`) og listeform (`- NØGLE=${NØGLE}`). Én nøgle giver én fejl; `hemmelighed` vinder over `env-vaerdi`. Ét volume giver én fejl; `docker-sock` vinder over `bind-mount`.
@@ -175,6 +175,7 @@ x-undtagelser:
 ```
 
 - En committet `.env` eller `stack.env` i compose-filens mappe kan ikke undtages. Filen fjernes fra git med `git rm --cached`, og `.gitignore` skal dække den.
+- Proxyens gamle netværksnavn `nginx-proxy-manager_default` kan ikke undtages. Netværket lukkes, og en stack på det mister forbindelsen til proxyen. En undtagelse for det dækker intet og giver en advarsel. Ret navnet til `proxy`.
 
 ### Lokal kørsel
 
@@ -260,7 +261,7 @@ Klik **Deploy the stack**. Udrulningen kører i baggrunden; at knappen svarer, b
 
 1. **Stacken står som kørende**, og hver service har en container i *running*. Står en i *created* eller genstarter den, så se containerens log først og stackens log dernæst.
 2. **Containerens log viser `APP_VERSION`** ved opstart, og det er den version compose-filen peger på. Det er hele grunden til forudsætning 3.
-3. **Proxyen finder servicen** på aliaset fra compose-filen. Netværket `nginx-proxy-manager_default` er eksternt og skal findes i forvejen; mangler det, siger stackens log det tydeligt.
+3. **Proxyen finder servicen** på aliaset fra compose-filen. Netværket `proxy` er eksternt og skal findes i forvejen: det er oprettet direkte på værten, uden en stack, og har adgangskontrollen *Public* i Portainer, så alle teams kan sætte deres stacks på det. Mangler netværket, siger stackens log det tydeligt. Mangler adgangskontrollen, kan en bruger uden administratorret ikke udrulle stacken; se *Når noget ikke sker* nedenfor.
 4. **Polling virker.** Lav en ufarlig ændring i compose-filen på `main` — en kommentar — og vent intervallet ud. Portainer skal vise den nye commit på stacken. Vil du ikke vente, gør **Pull and redeploy** på stacken det samme med det samme; det er også den knap du bruger, når en release skal ud før næste poll.
 5. **Første release.** Tag og push en version, følg kørslen i Actions, og vent intervallet ud. Compose-filen på `main` viser den nye version, stacken viser den nye commit, og containerens log viser den nye `APP_VERSION`. Så er stacken i drift fra Git, og web-editoren bruges ikke mere.
 
@@ -274,7 +275,8 @@ Portainer melder ikke tilbage til GitHub. Udebliver en udrulning, er det altid s
 | Stacken viser den nye commit, men containeren kører den gamle version | Pull fejlede. Registry-tokenet er udløbet, eller pakken er privat uden at tokenets bruger har adgang — se forudsætning 8. Stackens log viser loginfejlen |
 | Appen starter, men fejler på databasen eller en ekstern tjeneste | En variabel mangler på stacken eller er stavet anderledes end i `${NØGLE}`. Sammenlign med `.env.example` |
 | Databasen er tom efter skiftet til Git-stack | Stacken fik et nyt navn, og volumes blev oprettet forfra. Stop den, og opret den igen med det gamle navn; de gamle volumes står der stadig |
-| Stacken kan ikke starte, og loggen nævner et netværk | `nginx-proxy-manager_default` findes ikke på den vært, eller aliaset mangler. Lint fanger det sidste; det første er værtens opsætning |
+| Stacken kan ikke starte, og loggen nævner et netværk | `proxy` findes ikke på den vært, eller aliaset mangler. Lint fanger det sidste; det første er værtens opsætning |
+| Udrulningen fejler: *stack config file is invalid: network "proxy": forbidden to join this network* | `proxy` mangler adgangskontrollen *Public* i Portainer, og den der udruller, er ikke administrator. Den der administrerer Portainer, sætter adgangskontrollen på netværket. Den ligger kun i Portainers data og følger ikke med netværket, så en ny vært skal have den sat igen |
 | Stacken kan ikke starte: *could not find an available, non-overlapping IPv4 address pool* | Værten har ikke flere adresseområder til netværk; Dockers standardpuljer giver omkring 31. Lint-reglen `unoedigt-netvaerk` stopper spildet, men pladsen kommer først tilbage når de stacks der har et overflødigt netværk, er udrullet igen. Varig løsning er `default-address-pools` i værtens `daemon.json`, med et adresseområde der ikke overlapper organisationens egne net |
 | Containeren genstartes hvert femte minut uden ændringer | *Force redeployment* er slået til. Slå det fra |
 | Ingen mail fra overvågningen, og rapportsiden viser stacken som `missing` | Labelen `hjk.kontakt` mangler i compose-filen, `CONTACT_EMAIL` mangler på stacken, eller værdien ligner ikke en mailadresse. Labelen læses fra den kørende container, så den tæller først efter næste udrulning |
@@ -335,7 +337,7 @@ services:
       # `default` er her kun fordi `db` også står på det. Har stacken én
       # service, fjernes linjen - ellers fejler `unoedigt-netvaerk`.
       default:
-      nginx-proxy-manager_default:
+      proxy:
         aliases:
           - <alias>
     mem_limit: 512m
@@ -361,6 +363,7 @@ volumes:
   db-data:
 
 networks:
-  nginx-proxy-manager_default:
+  # Proxyens netværk, oprettet på værten uden en stack.
+  proxy:
     external: true
 ```
