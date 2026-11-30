@@ -26,6 +26,33 @@ om en genstart af klienten før den nye udgave er i brug.
 
 ---
 
+## 1.11.0
+
+`docker-publish` er bumpet fra skabelon-version 6 til 7. **Kør
+`/agents:update` i hvert projekt med workflowet.** Den bringer dokumentet i
+`docs/workflows/` ajour; kalderen er den samme.
+
+### Proxyens netværk hedder `proxy`
+
+Proxyens netværk på Docker-værten hedder nu `proxy`, ikke
+`nginx-proxy-manager_default`. Det er oprettet direkte på værten, uden en stak,
+og har adgangskontrollen *Public* i Portainer, så alle teams kan sætte deres
+stakke på det. Det gamle netværk lukkes.
+
+Compose-lint i `HJK-Automatisering/workflow` kræver `proxy` fra `v1.8.0`, som
+`v1` peger på. Det gamle navn giver én fejl pr. linje, hvor det står, og kan
+ikke undtages. **Står det i jeres compose-fil, så ret det til `proxy`** — både
+under tjenestens `networks:` og på topniveau. Aliaset følger med uændret.
+
+`docs/workflows/docker-publish.md` bruger `proxy` i reglerne og i
+referencefilen. Tabellen *Når noget ikke sker* har en ny række om fejlen
+`forbidden to join this network`, som kommer, når netværket mangler sin
+adgangskontrol i Portainer.
+
+`NGINX-PROXY-MANAGER.md` og `AUTHENTIK.md` siger `proxy`, hvor netværket nævnes.
+
+---
+
 ## 1.10.0
 
 Kontrakten er bumpet fra version 29 til 30. **Kør `/agents:update` i hvert
