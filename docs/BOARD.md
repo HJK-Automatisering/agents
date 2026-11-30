@@ -21,7 +21,6 @@ en rapport der har stået her i dagevis, er et fund på vej til at blive glemt.>
 
 | Nr. | Titel | Status | Kilde |
 |---|---|---|---|
-| task-0031 | Vejledningerne bruger proxyens gamle netværksnavn | planlagt | interview |
 
 <`Status` er `planlagt`, `i-gang` eller `afsluttet`. `Kilde` er `interview`
 eller nummeret på den rapport opgaven kom af.>
@@ -70,6 +69,7 @@ ellers fyldes `docs/tasks/` med halve idéer.>
 | task-0028 | Rollerne kræver design og bundlinje i projekter der ikke har valgt standarden | bygget |
 | task-0029 | En stak uden kontaktlabel får ingen mail fra overvågningen af Docker-værten | bygget |
 | task-0030 | Et projekt har intet dokument at sende, når nogen henvender sig til I-sikkerhed | bygget |
+| task-0031 | Vejledningerne bruger proxyens gamle netværksnavn | bygget |
 
 <`Udfald` er `bygget` eller `afvist`. Flyt hertil når architect har vurderet
 opgaven — ikke når udrulningen er sket; udrulning er ikke en status.

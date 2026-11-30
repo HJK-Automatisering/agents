@@ -1,7 +1,7 @@
 ---
 nummer: task-0031
 titel: Vejledningerne bruger proxyens gamle netværksnavn
-status: i-gang
+status: afsluttet
 kilde: interview
 oprettet: 2026-11-30
 ---
@@ -24,18 +24,18 @@ der lukkes, og lint går rød. De skal sige det samme som workflow-repoets `READ
 
 ## Færdig når
 
-- [ ] `plugins/agents/skills/workflow/docker-publish.md`: reglerne `eksternt-netvaerk` og `alias`
+- [x] `plugins/agents/skills/workflow/docker-publish.md`: reglerne `eksternt-netvaerk` og `alias`
       siger `proxy` og stemmer med `README.md` i workflow-repoet fra `v1.8.0`, også at det gamle
       navn fejler på hver linje og ikke kan undtages
-- [ ] Samme fil: referencefilen har `proxy` som eksternt netværk og aliaset på `proxy`
-- [ ] Samme fil: tjekket efter opsætningen og tabellen *Når noget ikke sker* siger at `proxy` er
+- [x] Samme fil: referencefilen har `proxy` som eksternt netværk og aliaset på `proxy`
+- [x] Samme fil: tjekket efter opsætningen og tabellen *Når noget ikke sker* siger at `proxy` er
       oprettet på værten uden en stak og har *Public* i Portainer, og hvad det giver af fejl når
       adgangskontrollen mangler
-- [ ] `NGINX-PROXY-MANAGER.md` og `AUTHENTIK.md` siger `proxy` alle steder netværket nævnes
-- [ ] `git grep nginx-proxy-manager_default` rammer kun historiske opgaver, beslutningsloggen og de
+- [x] `NGINX-PROXY-MANAGER.md` og `AUTHENTIK.md` siger `proxy` alle steder netværket nævnes
+- [x] `git grep nginx-proxy-manager_default` rammer kun historiske opgaver, beslutningsloggen og de
       steder der bevidst nævner det gamle navn som det der skal rettes væk fra
-- [ ] Ingen versionsnummer eller stempel er bumpet på grenen
-- [ ] Repoets kontrol er grøn, bortset fra den ventede advarsel om `skabelon-version`
+- [x] Ingen versionsnummer eller stempel er bumpet på grenen
+- [x] Repoets kontrol er grøn, bortset fra den ventede advarsel om `skabelon-version`
 
 ## Hvad vi ikke rører
 
