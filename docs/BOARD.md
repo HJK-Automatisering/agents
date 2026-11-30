@@ -21,6 +21,7 @@ en rapport der har stået her i dagevis, er et fund på vej til at blive glemt.>
 
 | Nr. | Titel | Status | Kilde |
 |---|---|---|---|
+| task-0031 | Vejledningerne bruger proxyens gamle netværksnavn | planlagt | interview |
 
 <`Status` er `planlagt`, `i-gang` eller `afsluttet`. `Kilde` er `interview`
 eller nummeret på den rapport opgaven kom af.>
@@ -29,6 +30,7 @@ eller nummeret på den rapport opgaven kom af.>
 
 | Emne |
 |---|
+| Workflow-dokumentet kender ikke lint-reglerne `kontakt` og `implicit-netvaerk`, og referencefilen består ikke den sidste |
 
 <Den grove liste: hvad architect kan se der skal laves. **Ingen numre.**
 Et emne får først et nummer når interviewet har gjort det udførbart —
