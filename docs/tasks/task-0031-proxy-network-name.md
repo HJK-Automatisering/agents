@@ -1,7 +1,7 @@
 ---
 nummer: task-0031
 titel: Vejledningerne bruger proxyens gamle netværksnavn
-status: planlagt
+status: i-gang
 kilde: interview
 oprettet: 2026-11-30
 ---
