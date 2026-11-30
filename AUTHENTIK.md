@@ -10,7 +10,7 @@ Begge forudsætter at `PORTAINER.md` er fulgt til ende.
 ## Rækkefølgen
 
 1. **`PORTAINER.md`** — stacken kører. Appen har et alias på netværket
-   `nginx-proxy-manager_default` og ingen `ports:`, så den kun kan nås
+   `proxy` og ingen `ports:`, så den kun kan nås
    gennem proxyen.
 2. **Denne guide** — udbyderen, applikationen, gruppen, bindingen og
    outposten i Authentik.
