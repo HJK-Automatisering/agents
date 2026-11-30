@@ -10,6 +10,7 @@ Her hører også **afvisninger**: et fund der ikke bliver en opgave, skal have s
 
 | Dato | Nr. | Beslutning | Begrundelse | Rolle |
 |---|---|---|---|---|
+| 2026-11-30 | task-0031 | `skabelon-version` bumpet 6 → 7, og plugin'et udgives som 1.11.0 | Svar fra mennesket. Workflow-dokumentet siger noget nyt; uden bump får projekterne det ikke. Minor efter tabellen i `PLUGIN.md` | architect |
 | 2026-11-30 | task-0031 | `skabelon-version` bumpes ikke på grenen. 6 → 7 og en udgivelse som 1.11.0 tilbydes mennesket | Workflow-dokumentet siger nu noget nyt om lint og referencefilen; uden bump får projekternes kopi det aldrig. Bumpet er menneskets beslutning. Minor efter tabellen i `PLUGIN.md` | architect |
 | 2026-11-30 | task-0031 | `docker-publish.md` skriver *stack*, ikke *stak*, også i de nye linjer | Filen bruger *stack* alle andre steder. Developers spørgsmål; et skift midt i filen ville gøre den sværere at læse | architect |
 | 2026-11-30 | task-0031 | Opgaven er bygget og sat afsluttet | Alle syv kriterier holder. Det gamle navn står kun i historiske opgaver og i to linjer i `docker-publish.md`, der siger at lint fejler på det og at det ikke kan undtages. Kontrollen er grøn med den ventede advarsel om `skabelon-version` | architect |
