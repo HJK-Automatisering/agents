@@ -26,6 +26,43 @@ om en genstart af klienten før den nye udgave er i brug.
 
 ---
 
+## 1.12.0
+
+Kontrakten er bumpet fra version 30 til 31, og `docker-publish` fra
+skabelon-version 7 til 8. **Kør `/agents:update` i hvert projekt.** Den bringer
+`AGENTS.md` ajour, og i projekter med workflowet også dokumentet i
+`docs/workflows/`. Kalderen er den samme.
+
+### Kun netværkene `proxy` og `mail`
+
+Compose-lint i `HJK-Automatisering/workflow` tillader fra `v1.9.0`, som `v1`
+peger på, kun to eksterne netværk: `proxy` til Nginx Proxy Manager og `mail`
+til mail-client. Begge er oprettet på værten uden en stak og har
+adgangskontrollen *Public* i Portainer. De gamle navne
+`nginx-proxy-manager_default` og `mail-client_default` giver én fejl pr. linje,
+hvor de står, og kan ikke undtages.
+
+**Står `mail-client_default` i jeres compose-fil, så ret det til `mail`**, og
+kald API'et på `http://mail-client-api:8000` med headeren `X-API-Key`. Nøglen
+står i compose-filen som `${NAVN}` og sættes som stakkens variabel. `mail` er
+kun til stakke der kalder mail-client.
+
+Kontrakten har et nyt afsnit, `## En stak og dens netværk`. Det siger hvilke
+netværk en service står på, og at en stak aldrig tilslutter sig en anden staks
+netværk: den arver den staks adgang i Portainer og fejler, når stakken ejes af
+et andet team. Rollerne foreslår hverken de gamle navne eller en undtagelse for
+`eksternt-netvaerk` uden et ja fra jer. `reviewer` og `security` melder et brud
+som fund.
+
+### Workflow-dokumentet har alle 19 regler
+
+Regeltabellen i `docs/workflows/docker-publish.md` følger README i
+`v1.9.0` og har nu også `implicit-netvaerk` og `kontakt`. Eksemplet på en
+undtagelse for en anden stacks netværk er fjernet. I referencefilen står `db`
+nu på `default`, skrevet ud, så filen består `implicit-netvaerk`.
+
+---
+
 ## 1.11.0
 
 `docker-publish` er bumpet fra skabelon-version 6 til 7. **Kør
