@@ -1,6 +1,6 @@
 ---
 navn: docker-publish
-skabelon-version: 7
+skabelon-version: 8
 formål: Linter compose-filen, bygger og signerer et container-image til GitHub Packages når der pushes et versionstag, og skriver den nye version ind i compose-filen på main så Portainer udruller den
 foreslå-ja-når: projektets dokument siger at projektet leveres som container-image eller kører på en Docker- eller Portainer-vært
 filer:
@@ -140,9 +140,11 @@ Exit-koden er `0` uden fejl (advarsler tillades), `1` ved fejl og `2` ved forker
 | `logging` | `logging.options.max-size` eller `max-file` mangler |
 | `ports` | `ports:` findes. Al adgang går via Nginx Proxy Manager |
 | `container-name` | `container_name` findes. Navnet kolliderer på tværs af stacks |
-| `eksternt-netvaerk` | et netværk med `external: true` er ikke `proxy`. Proxyens gamle navn `nginx-proxy-manager_default` fejler på hver linje, hvor det står — netværket på topniveau, et `name:`, der peger på det, og hver services henvisning — og beskeden siger, at det rettes til `proxy` |
+| `eksternt-netvaerk` | et netværk med `external: true` er hverken `proxy` eller `mail`. `proxy` er til services bag Nginx Proxy Manager. `mail` er kun til stakke, der kalder mail-client. De gamle navne `nginx-proxy-manager_default` og `mail-client_default` fejler på hver linje, hvor de står — netværket på topniveau, et `name:`, der peger på det, og hver services henvisning — og beskeden siger, at de rettes til henholdsvis `proxy` og `mail` |
 | `alias` | en service på `proxy` mangler et netværksalias. Ingen krav til aliasets form |
-| `unoedigt-netvaerk` | et netværk stacken selv opretter, har kun én service på sig. Det gælder også `default`, som en service står på, når den ikke har `networks:` eller `network_mode`. Hvert netværk optager et adresseområde på værten, og der er kun plads til omkring 31. Står servicen på andre netværk, fjernes det overflødige; står den kun på det ene, sættes `network_mode: bridge` |
+| `unoedigt-netvaerk` | et netværk stacken selv opretter, har kun én service på sig. Det gælder også `default`, når en service har skrevet det under `networks:`. Hvert netværk optager et adresseområde på værten, og der er kun plads til omkring 31. Står servicen på andre netværk, fjernes det overflødige; står den kun på det ene, sættes `network_mode: bridge` |
+| `implicit-netvaerk` | en service har hverken `networks:` eller `network_mode`. Så sætter compose den på stackens `default`, og stacken opretter et netværk, som ingen har valgt. Vælg det: `network_mode: bridge` for en service, der kun taler ud, ellers de netværk den skal tale med andre services på — også `default`, skrevet ud |
+| `kontakt` | ingen service har labelen `hjk.kontakt`, eller en service har den med en anden værdi end præcis `${CONTACT_EMAIL}` — fx en fast adresse, en anden variabel eller `${CONTACT_EMAIL:-standard}`. Labelen fortæller docker-monitor, hvem der får stackens mails om sårbarheder og nedbrud; uden den får ingen dem. Én service med labelen dækker hele stacken. Adressen sættes som stackens variabel `CONTACT_EMAIL` i Portainer og står aldrig i repoet. Kun `labels:` på servicen tæller, ikke `deploy.labels` |
 
 `environment:` tjekkes i både mapping-form (`NØGLE: ${NØGLE}`) og listeform (`- NØGLE=${NØGLE}`). Én nøgle giver én fejl; `hemmelighed` vinder over `env-vaerdi`. Ét volume giver én fejl; `docker-sock` vinder over `bind-mount`.
 
@@ -163,19 +165,10 @@ x-undtagelser:
 - En undtagelse uden `service`, `godkendt-af` eller `dato`, eller med et ukendt regelnavn, er **selv en fejl** og dækker intet.
 - Undtagelser udløber ikke, men en `dato` ældre end et år giver en advarsel. Afgør om den stadig gælder, og sæt en ny dato.
 - En undtagelse der ikke rammer nogen fejl, er død og giver en advarsel. Fjern den.
-- For `eksternt-netvaerk` og `unoedigt-netvaerk` er `service` netværkets navn — typisk en anden stacks netværk, som en service skal kunne nå:
-
-```yaml
-x-undtagelser:
-  - service: <andet-system>_default
-    regel: eksternt-netvaerk
-    begrundelse: "Servicen skal nå en database der kører i en anden stack"
-    godkendt-af: "Navn Navnesen"
-    dato: "2026-10-01"
-```
-
+- For `eksternt-netvaerk` og `unoedigt-netvaerk` er `service` netværkets navn. En undtagelse for `eksternt-netvaerk` får lint til at bestå, men ikke Portainer: en stack der tilslutter sig en anden stacks netværk, arver den stacks adgang og fejler, når stacken ejes af et andet team. Den skrives kun når et menneske har sagt ja til netop den.
 - En committet `.env` eller `stack.env` i compose-filens mappe kan ikke undtages. Filen fjernes fra git med `git rm --cached`, og `.gitignore` skal dække den.
-- Proxyens gamle netværksnavn `nginx-proxy-manager_default` kan ikke undtages. Netværket lukkes, og en stack på det mister forbindelsen til proxyen. En undtagelse for det dækker intet og giver en advarsel. Ret navnet til `proxy`.
+- De gamle netværk `nginx-proxy-manager_default` og `mail-client_default` kan ikke undtages. Proxyens gamle netværk lukkes, og mail-clients stack låses til administratorer; en stack på et af dem mister forbindelsen. En undtagelse for dem dækker intet og giver en advarsel. Ret navnet til henholdsvis `proxy` og `mail`.
+- For `kontakt` er `service` den service, der skulle have båret labelen. Den undtager både en forkert værdi på den service og en stack helt uden kontaktperson. Uden labelen får stacken ingen mails fra docker-monitor.
 
 ### Lokal kørsel
 
@@ -353,6 +346,10 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
       - db-data:/var/lib/postgresql/data
+    # Skrevet ud, fordi `web` taler med databasen her. Uden linjen fejler
+    # `implicit-netvaerk`: et netværk skal vælges, ikke bare ske.
+    networks:
+      - default
     mem_limit: 1g
     logging:
       options:
