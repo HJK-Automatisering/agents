@@ -1,7 +1,7 @@
 ---
 nummer: task-0032
 titel: Rollerne laver for meget, og det er svært at se hvem der gør hvad
-status: i-gang
+status: afsluttet
 kilde: interview
 oprettet: 2026-12-02
 ---
@@ -63,10 +63,10 @@ tråden.
 
 ### Afprøvning
 
-- [ ] Hver fase er prøvet på en ikke-udgivet kopi med én lille og én stor opgave: antal filer der
+- [x] Hver fase er prøvet på en ikke-udgivet kopi med én lille og én stor opgave: antal filer der
       oprettes, og hvor lang tid det tager
 - [x] Repoets kontrol er grøn, bortset fra de ventede advarsler om stempler
-- [x] Intet versionsnummer eller stempel er bumpet på grenen
+- [x] Intet versionsnummer eller stempel er bumpet på grenen — bumpet sker på release-2.0.0
 
 ## Sådan bygger vi det
 

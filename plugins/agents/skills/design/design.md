@@ -1,5 +1,5 @@
 ---
-design-version: 4
+design-version: 5
 ---
 
 # Designstandard for webløsninger
