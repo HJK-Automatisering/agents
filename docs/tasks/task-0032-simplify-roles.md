@@ -27,46 +27,46 @@ tråden.
 
 ### Fase 1 — kernen
 
-- [ ] Kontrakten er én fil i to dele: kernen først, driftsreglerne samlet i en anden del under en
+- [x] Kontrakten er én fil i to dele: kernen først, driftsreglerne samlet i en anden del under en
       overskrift der siger hvornår de gælder
-- [ ] Grundprincipperne siger *developer skriver koden, tester skriver testene* og *planen er
+- [x] Grundprincipperne siger *developer skriver koden, tester skriver testene* og *planen er
       godkendelsen*
-- [ ] Det lille spor, samling i bunker, planen før developer, linjen før og efter hver agent,
+- [x] Det lille spor, samling i bunker, planen før developer, linjen før og efter hver agent,
       opsummeringen efter developer og gennemgangen på forlangende står i kontrakten og i architect
-- [ ] Gulvet under opgavens størrelse er fjernet
-- [ ] Beslutningsloggen får kun valg der ændrer løsningen. Et afvist fund begrundes i rapporten. Én
+- [x] Gulvet under opgavens størrelse er fjernet
+- [x] Beslutningsloggen får kun valg der ændrer løsningen. Et afvist fund begrundes i rapporten. Én
       afgørelse kan dække flere punkter i en rapport, når hvert punkt nævnes ved nummer
-- [ ] Bundlinjens regler står i designstandardens `design.md`, og kontrakten henviser dertil
-- [ ] architect er skrevet om efter beslutningerne nedenfor
-- [ ] developer og tester er skrevet om efter beslutningerne nedenfor
+- [x] Bundlinjens regler står i designstandardens `design.md`, og kontrakten henviser dertil
+- [x] architect er skrevet om efter beslutningerne nedenfor
+- [x] developer og tester er skrevet om efter beslutningerne nedenfor
 
 ### Fase 2 — kickoff
 
-- [ ] kickoff er skrevet om efter beslutningerne nedenfor, og hooken passer med at mapperne
+- [x] kickoff er skrevet om efter beslutningerne nedenfor, og hooken passer med at mapperne
       oprettes efter behov
 
 ### Fase 3 — rapportrollerne
 
-- [ ] reviewer, security, debugger, scout og status er skrevet om efter beslutningerne nedenfor
+- [x] reviewer, security, debugger, scout og status er skrevet om efter beslutningerne nedenfor
 
 ### Fase 4 — hjælpekaldene
 
-- [ ] mockup, update, workflow og design er skrevet om efter beslutningerne nedenfor
+- [x] mockup, update, workflow og design er skrevet om efter beslutningerne nedenfor
 
 ### Fase 5 — dokumentation til mennesker
 
-- [ ] `README.md` er skrevet om: hej, installér, opdatér (kun den centralt leverede udgave), og
+- [x] `README.md` er skrevet om: hej, installér, opdatér (kun den centralt leverede udgave), og
       sådan fungerer det — rollerne forklaret enkelt, afvigelser forklaret tydeligt med et eksempel
-- [ ] `GUIDE.md` og `OPSAETNING.md` er fjernet, og intet uden for historikken henviser til dem
-- [ ] `PORTAINER.md` nævner `TEAM_NAME` ved variablerne
-- [ ] `PLUGIN.md` og repoets `CLAUDE.md` passer med det nye plugin
+- [x] `GUIDE.md` og `OPSAETNING.md` er fjernet, og intet uden for historikken henviser til dem
+- [x] `PORTAINER.md` nævner `TEAM_NAME` ved variablerne
+- [x] `PLUGIN.md` og repoets `CLAUDE.md` passer med det nye plugin
 
 ### Afprøvning
 
 - [ ] Hver fase er prøvet på en ikke-udgivet kopi med én lille og én stor opgave: antal filer der
       oprettes, og hvor lang tid det tager
-- [ ] Repoets kontrol er grøn, bortset fra de ventede advarsler om stempler
-- [ ] Intet versionsnummer eller stempel er bumpet på grenen
+- [x] Repoets kontrol er grøn, bortset fra de ventede advarsler om stempler
+- [x] Intet versionsnummer eller stempel er bumpet på grenen
 
 ## Sådan bygger vi det
 

@@ -73,7 +73,11 @@ echo '{"cwd":"<sti til et testprojekt>"}' | node plugins/agents/hooks/check-proj
   frisk tråd i et fremmed projekt. Alt der kun giver mening her, er tabt.
 - **Påstå ikke at noget er teknisk umuligt.** En agents `tools:`-liste fjerner
   værktøjer; den er ikke en lås, så længe `Write` eller `Bash` er med. Se
-  `GUIDE.md`.
+  *De to mekanismer* i `PLUGIN.md`.
+- **Hold rollerne små.** Brugerne har oplevet at rollerne lavede for meget og
+  var svære at overskue. Tilføj ikke en regel, et trin eller et tjek uden at
+  spørge hvad der kan fjernes i stedet. `docs/tasks/task-0032-simplify-roles.md`
+  har baggrunden.
 
 ## Struktur
 
@@ -107,5 +111,6 @@ echo '{"cwd":"<sti til et testprojekt>"}' | node plugins/agents/hooks/check-proj
 
 ## Til mennesker
 
-`GUIDE.md` er til dem der bruger rollerne. `PLUGIN.md` er til dem der
-vedligeholder og udruller plugin'et.
+`README.md` er til dem der bruger rollerne: installér, opdatér, og sådan
+fungerer det. `PLUGIN.md` er til dem der vedligeholder og udruller plugin'et.
+`PORTAINER.md`, `AUTHENTIK.md` og `NGINX-PROXY-MANAGER.md` er driftsvejledninger.

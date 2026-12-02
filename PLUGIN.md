@@ -46,7 +46,8 @@ agents/
   CLAUDE.md                 reglerne for at redigere dette repo
   .gitignore                holder bl.a. EVALUERING.md ude, fordi repoet er offentligt
   CHANGELOG.md              hvad der ændrede sig ved hver udgivelse
-  GUIDE.md  README.md  PLUGIN.md  OPSAETNING.md
+  README.md                 til brugerne: installér, opdatér, sådan fungerer det
+  PLUGIN.md                 denne fil
   PORTAINER.md  AUTHENTIK.md  NGINX-PROXY-MANAGER.md
                             en app i drift: stacken, så login foran, klik for klik
 ```
@@ -57,7 +58,7 @@ agents/
 
 **Agenter** er implementeringerne bag de syv rapportroller. De kører i deres eget kontekstvindue, og deres `tools:`-felt afgør hvad de har med.
 
-**`developer` er den eneste agent med `Edit`.** Den er også den eneste rolle der må ændre kode. De øvrige seks har den ikke.
+**`developer` og `tester` er de eneste agenter med `Edit`.** `developer` skriver koden, `tester` skriver testene, og de to er de eneste roller der må ændre kode. De øvrige fem har ikke `Edit`.
 
 **Det er en begrænsning, ikke en lås.** Alle har `Bash`, og alle på nær `status` har `Write`. Fjernelsen af `Edit` gør en kodeændring besværlig, ikke umulig. Skriv den aldrig som om den var umulig.
 
@@ -121,10 +122,9 @@ Push til GitHub. Marketplacet *er* repoet.
 
 ## Installér
 
-Den fulde vej fra en bar maskine — terminal, Git, Node, begge klienter — står i
-`OPSAETNING.md`. Den dækker hele vejen fra en bar maskine og kan gives videre uændret.
+Brugernes vej — Node, Git, Claude Code, login og opdatering — står i `README.md`, skrevet til den centrale levering med `Scope: managed`.
 
-Pr. udvikler:
+Pr. udvikler, uden central levering:
 
 ```
 claude plugin marketplace add HJK-Automatisering/agents
@@ -335,7 +335,7 @@ filer:
 Tre regler:
 
 - Et workflow må **ikke** modsige `AGENTS.md`. Det lægger trin ovenpå; det fjerner ikke grænser.
-- **Skriv forudsætningerne ned.** Det vigtigste afsnit er ikke hvad workflowet gør, men hvad projektet skal opfylde for at det virker. Skillen gør hver uopfyldt forudsætning til en opgave på `BOARD.md`.
+- **Skriv forudsætningerne ned.** Det vigtigste afsnit er ikke hvad workflowet gør, men hvad projektet skal opfylde for at det virker. Skillen samler de uopfyldte i ét emne på `BOARD.md` og markerer menneskets trin i chatten.
 - `foreslå-ja-når` skal kunne afgøres uden at gætte. Kan det ikke, lad feltet stå tomt, så foreslås nej.
 
 Filer under `assets/` er **snapshots**. Til få projekter er en kopi fin; til mange er et reusable workflow bedre, så der kun er et sted at bumpe SHA-pins.
