@@ -1,6 +1,6 @@
 # agents
 
-Hej. Det her er de roller vi bruger når Claude Code bygger noget for os. De kommer som et plugin, så alle har de samme roller, og en rettelse når alle på én gang.
+De roller vi bruger når Claude Code bygger noget for os. De kommer som et plugin, så alle har de samme roller, og en rettelse når alle på én gang.
 
 Kort fortalt: du taler med én rolle, `architect`. Den spørger hvad du vil have, viser dig en plan, sender en udvikler af sted, og fortæller bagefter hvad der blev bygget og hvorfor. Du siger ja eller nej undervejs.
 
