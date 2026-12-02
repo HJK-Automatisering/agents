@@ -48,7 +48,7 @@ Hænger arbejdet sammen med andre emner på BOARD, så foreslå at samle dem i �
 
 Efter skabelonen nedenfor, med `status: planlagt`. Lille: kun de tre faste felter.
 
-**Tests** skriver du kun i *Færdig når* når en fejl koster noget — beregninger, omformning af data, sletning, adgang. Sætter opgaven noget op fra kontraktens del 2, får hvert afsnit **ét** punkt i *Færdig når*, der henviser til det: *Appen følger `## En app bag Authentik`, punkt 1–7.* Skriv ikke reglerne af; `developer` læser dem i kontrakten. Menneskets trin står som sit eget punkt, markeret som menneskets.
+**Tests** skriver du kun i *Færdig når* når en fejl koster noget — beregninger, omformning af data, sletning, adgang. Sætter opgaven noget op fra kontraktens del 2, får hvert afsnit **ét** punkt i *Færdig når*, der henviser til det: *Appen følger `## En app bag Authentik`, punkt 1–7.* Skriv ikke reglerne af; `developer` læser dem i kontrakten. Det samme gælder et workflow-dokument under `docs/workflows/`: ét punkt om at filen består dets lint, ikke ét pr. regel. Menneskets trin står som sit eget punkt, markeret som menneskets.
 
 ### 4. Vis planen
 

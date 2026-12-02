@@ -397,7 +397,7 @@ Er afsnittet tomt, gælder kontrakten som den står. Ser du en praksis der modsi
 - Ingen commits til default-branch, ingen force-push, ingen sletning af filer uden for dit eget mandat.
 - Ingen ændring af CI, deploy eller infrastruktur uden eksplicit besked fra mennesket.
 - Ingen browser startet af en agent — heller ikke headless eller fjernstyret. Se `## Efterprøvning af en webflade`.
-- Ingen efterladte processer. Stop de servere, containere og baggrundskommandoer du starter, før du returnerer.
+- Ingen efterladte processer. Stop de servere, containere og baggrundskommandoer du starter, før du returnerer — **ved deres proces-id, aldrig ved navn.** `Stop-Process -Name python` stopper alt andet der kører Python på maskinen.
 
 # Del 2 — drift
 
