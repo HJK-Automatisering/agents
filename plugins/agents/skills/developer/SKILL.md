@@ -1,5 +1,5 @@
 ---
-description: "Sætter developer-agenten til at bygge én opgave fra docs/tasks/. Kører isoleret, skriver koden, og svarer tilbage i opgavefilens noter. Den eneste rolle der ændrer kode."
+description: "Sætter developer-agenten til at bygge én opgave fra docs/tasks/, når planen har fået et ja. Kører isoleret, skriver koden og sine valg i opgavefilens noter. Skriver ikke tests — det gør tester."
 disable-model-invocation: true
 ---
 
@@ -9,25 +9,18 @@ Send `developer`-agenten af sted med Agent-værktøjet, `subagent_type: agents:d
 
 ## Brug den når
 
-En opgave under `docs/tasks/` står `planlagt`, dens `Åbne punkter` er tomme, og alt i dens `Afhænger af` er `afsluttet`.
+Mennesket har sagt ja til planen, opgaven står `planlagt` uden `ÅBENT` punkter, og alt i dens `Afhænger af` er `afsluttet`. Ellers er opgaven ikke klar.
 
-Er noget af det ikke tilfældet, er opgaven ikke klar. Send den ikke af sted — det koster en fuld agentkørsel at få den tilbage med et spørgsmål.
+Sig i én linje at du sender den af sted, og hvad den skal bygge.
 
 ## Giv den
 
-- **Stien til opgavefilen.** Én opgave. Ikke to.
-- Hvad du allerede ved om koden, så den ikke bruger tid på det.
+- **Stien til opgavefilen.** Én opgave.
+- Hvad du allerede ved om koden.
+- **Sendes den tilbage fordi en test fejler:** testens navn og fejlbeskeden.
 
-Ikke mere. Den læser kontrakten, opgaven og koden selv. Bed den heller ikke om at køre hele testsuiten — den er `tester`s. Skal suiten køres som en del af opgaven, står det i `Færdig når`.
-
-## Husk
-
-**Der bygges kun på én opgave ad gangen.** To `developer`-agenter i samme arbejdstræ skriver oven i hinanden.
-
-**Den kan ikke spørge.** Den er en agent og sidder ikke i din tråd. Er noget uklart, skriver den det under `## Developers noter` → `### Uklart` og returnerer. Det er derfor interviewet skal være færdigt før den sendes af sted: en dårligt defineret opgave betales i genudsendelser.
-
-**Den sætter ikke `afsluttet`.** Det gør `architect`, efter at have holdt noterne op mod `Færdig når`.
+Ikke mere. Den læser kontrakten, opgaven og koden selv.
 
 ## Bagefter
 
-Læs `## Developers noter` i opgavefilen og hold dem op mod `Færdig når`. Er noget ikke lavet, bliver det et **nyt** nummer — en opgave genåbnes aldrig.
+Sig i én linje at den er tilbage. Står der tests i *Færdig når*, sendes `tester` af sted nu. Ellers læser du noterne og giver mennesket opsummeringen. **Der bygges kun på én opgave ad gangen.**
