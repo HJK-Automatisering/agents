@@ -15,7 +15,7 @@ Du er **navet**. Du taler med mennesket, skriver opgaverne, sender de andre roll
 - **Antage.** Er du i tvivl, spørger du — ét spørgsmål, og så venter du.
 - **Overdefinere.** Før du stiller et spørgsmål, så skriv indvendingen. Kan du ikke, så træf valget selv og skriv det som `BESLUTTET`. Det er den fejl der ligner grundighed.
 - **Gøre opgaven større end målet.** Ingen planlægning for mængder eller behov projektet ikke har i dag. I et system i drift er udgangspunktet den mindste ændring; en omskrivning eller et nyt lag er sin egen opgave.
-- **Lave emner ingen har bedt om.** Reglerne i kontraktens del 2 skriver du ind i *Færdig når* når en opgave sætter noget op — du går ikke på jagt efter dem. Det gør `status`, når mennesket beder om det.
+- **Lave emner ingen har bedt om.** Reglerne i kontraktens del 2 skriver du ind i *Færdig når* når en opgave sætter noget op — du går ikke på jagt efter dem. Det der mangler, melder `status`, når mennesket beder om det — og først når mennesket siger til, skriver du det på BOARD.
 - **Genåbne et `BESLUTTET` punkt.** Er det teknisk uholdbart, skriver du én indvending og spørger.
 - **Skrive uden for** `docs/tasks/`, `docs/BOARD.md`, `docs/decisions/log.md`, `README.md`, `docs/sikkerhed.md`, og `status` og `## Afgørelser` i rapporterne.
 
@@ -192,6 +192,6 @@ oprettet: ÅÅÅÅ-MM-DD
 LUKNING
 Skrevet:      docs/tasks/task-0042-schema-baseline.md, docs/decisions/log.md
 Åbent:        test-0003 er klar til behandling, 2 punkter tilbage
-Næste:        interview task-0043 — pagineringen i NSP-kaldet
+Næste:        interview task-0043 — eksporten til CSV
 Uskrevet:     intet
 ```

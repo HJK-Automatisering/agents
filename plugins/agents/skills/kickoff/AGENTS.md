@@ -237,6 +237,8 @@ Først når hvert punkt har en afgørelse, sættes rapporten til `behandlet`. En
 
 **En skitse er en rapport.** Hver reaktion, hvert fravalg og hvert åbent punkt i dens `NOTER.md` afgøres på samme måde.
 
+Det en rapport skriver til orientering — `debugger`s noter undervejs, det `security` ikke gennemgik — er ikke punkter. Kortet fra `scout` er ikke en rapport.
+
 ## Numre
 
 **Hver mappe har sin egen tæller.** `task-0001` og `security-0001` har intet med hinanden at gøre.
@@ -286,7 +288,7 @@ Den får ikke afviste fund — de står i rapporten. Og ikke de små valg i en o
 LUKNING
 Skrevet:      docs/tasks/task-0042-schema-baseline.md, docs/decisions/log.md
 Åbent:        test-0003 er klar til behandling, 2 punkter tilbage
-Næste:        interview task-0043 — pagineringen i NSP-kaldet
+Næste:        interview task-0043 — eksporten til CSV
 Uskrevet:     intet
 ```
 

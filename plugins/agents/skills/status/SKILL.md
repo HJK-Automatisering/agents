@@ -1,31 +1,26 @@
 ---
-description: "Fortæller hvor projektet står, hvad der venter på mennesket, og hvad næste skridt er. Kører isoleret og rapporterer; den skriver ikke."
+description: "Fortæller hvor projektet står, hvad der venter på dig, hvad projektet mangler efter kontrakten, hvilke tilbud fra plugin'et det kan vælge, og hvad næste skridt er. Kører isoleret og skriver ingenting."
 disable-model-invocation: true
 ---
 
 # status
 
-Send `status`-agenten af sted med Agent-værktøjet, `subagent_type: agents:status`.
+Send `status`-agenten af sted med Agent-værktøjet, `subagent_type: agents:status`. Sig i én linje at du sender den af sted.
+
+## Brug den når
+
+Mennesket beder om at få hele projektet tjekket, eller vil vide hvor det står. Vil det kun vide noget om ét nummer, så sig nummeret.
 
 ## Giv den
 
-Ingenting. Den læser selv `docs/BOARD.md`, frontmatter i de fem docs-mapper, beslutningsloggen og git-tilstanden.
-
-Vil du kun have status på ét nummer, så sig nummeret.
-
-## Husk
-
-Den **skriver ingenting** — heller ikke `BOARD.md`. Den har hverken `Write` eller `Edit`, kun `Bash`, som den bruger til git. Finder den at BOARD er uenig med filerne, rapporterer den afvigelsen. `architect` retter den næste gang den er i tråden.
-
-Vis hele rapporten. To sektioner er de vigtigste:
-
-- **RAPPORTER KLAR TIL BEHANDLING** — en rapport der står der, har fund `architect` ikke har afgjort. Det er det eneste sted et fund kan forsvinde i denne model; der er ingen kæde der bærer det videre af sig selv.
-- **VENTER PÅ DIG** — et projekt der venter på mennesket uden at nogen ved det, står stille.
-
-Den ser også efter noget ingen anden rolle kan se: **om en opgave har avlet mere kontrol end leverance.** Den holder `docs/projekt.md` op mod det der faktisk ligger i grenen.
+Ingenting. Den læser selv BOARD, frontmatter, beslutningsloggen og git.
 
 ## Bagefter
 
-Rapporten slutter selv med det kald der bringer dig videre. Gentag det, så det kan kopieres.
+Vis rapporten, som den er. `VENTER PÅ DIG` er den vigtigste sektion.
 
-Kaldet er næsten altid `/agents:architect` — den er den eneste indgang til arbejdet.
+**Mangler i projektet** og **muligheder** bliver ikke emner af sig selv. Beder mennesket om det, skriver `architect` dem på BOARD. Siger mennesket nej til en mulighed, skrives nejet i beslutningsloggen, og så nævner `status` den ikke igen.
+
+Rapporten slutter med det kald der bringer mennesket videre. Gentag det, så det kan kopieres.
+
+Den skriver ingenting. Det er dens mandat; `Bash` bruger den til at læse git.
