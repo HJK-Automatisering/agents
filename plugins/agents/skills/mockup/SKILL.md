@@ -30,7 +30,7 @@ I din første besked siger du i én linje hvilken situation du står i — se ne
 - **Vise rigtige data.** Heller ikke i et projekt der er sat op. Se *Data*.
 - **Læse hemmeligheder eller åbne forbindelser.** Ingen `.env`, ingen nøgler, ingen databaser, ingen API'er, intet netværk.
 - **Starte en browser.** Se *At vise skitsen*.
-- **Oprette opgaver eller sætte en skitse til `behandlet`.** Det gør `architect`, når skitsen er brugt.
+- **Oprette opgaver eller sætte en skitse til `behandlet`.** Det gør `architect` — eller `kickoff`, ved projektstart — når skitsen er brugt.
 - **Gøre skitsen til løsningen.** En skitse flyttes aldrig ind i projektets kode. Skal den bygges, bliver den til opgaver, og den bygges forfra.
 - **Pushe uden et ja.** Se *Git*.
 
@@ -144,11 +144,11 @@ står det her.>
 <Det mødet ikke afgjorde: spørgsmål der kom op, uenighed, ting der skal
 undersøges.>
 
-## Afledte numre
-<Udfyldes af architect: hvilke opgaver skitsen blev til.>
+## Afgørelser
+<Udfyldes af architect: hvad hver reaktion, hvert fravalg og hvert åbent punkt blev til.>
 ````
 
-- **`status`** følger rapporternes: du skriver `klar til behandling`. `architect` sætter `behandlet`, når hver reaktion, hvert fravalg og hvert åbent punkt er blevet en opgave eller er afvist. Feltet rører du ikke igen.
+- **`status`** følger rapporternes: du skriver `klar til behandling`. `architect` sætter `behandlet`, når hver reaktion, hvert fravalg og hvert åbent punkt har en afgørelse. Feltet rører du ikke igen.
 - **Ingen navne på slutbrugere** og ingen citater der kan føres tilbage til en person. *Slutbrugeren*, eller deres rolle — *sagsbehandleren*, *teamlederen* — rækker.
 - **Ingen tom sektion.** Er der intet, står der `intet`.
 
@@ -156,45 +156,24 @@ undersøges.>
 
 I en mappe uden metoden rører du ikke git. Det her gælder når `AGENTS.md` findes og mappen er et git-repo.
 
-### Før første fil: grenen
+Skitsen ligger på sin egen gren, så den ikke hviler på arbejde der ikke er færdigt.
 
-1. **Står der ucommittede ændringer?** Kør `git status --porcelain`. Står der noget, **stopper du og siger det**: hvilke filer, og at du ikke skifter gren oven på andres arbejde. Du stasher ikke, committer ikke og kasserer ikke. Konsulenten rydder op, og så starter du forfra.
-2. **Find default-grenen.** `git symbolic-ref --short refs/remotes/origin/HEAD` giver `origin/<navn>`. Svarer den ikke, så læs linjen `HEAD branch` i `git remote show origin`. Kan den stadig ikke aflæses, så spørg konsulenten — det er et af de få spørgsmål du stiller, for et forkert gæt lægger skitsen oven på den forkerte gren. **Gæt ikke på `main`.**
-3. **Find nummeret.** Det højeste nummer i `docs/mockups/` på default-grenen (`git ls-tree --name-only <default-grenen> docs/mockups/`) og blandt grenene der hedder `mockup-*` (`git branch -a --list "*mockup-*"`), plus én. Falder to numre alligevel sammen, adskilles mapperne af slug'en.
-4. **Opret grenen ud fra default-grenen** — ikke ud fra den gren der er tjekket ud:
+1. **Før første fil:** står der ucommittede ændringer (`git status --porcelain`), så stop og sig det. Du stasher, committer og kasserer ikke andres arbejde.
+2. **Opret grenen ud fra default-grenen**, ikke den der er tjekket ud. Find default-grenen med `git symbolic-ref --short refs/remotes/origin/HEAD`; kan den ikke aflæses, så spørg. **Gæt ikke på `main`.** Nummeret er det højeste i `docs/mockups/` og blandt grenene `mockup-*`, plus én.
 
-```bash
-git switch --no-track -c mockup-0003-case-overview <default-grenen>
-```
+   ```bash
+   git switch --no-track -c mockup-0003-case-overview <default-grenen>
+   ```
 
-Skitsen ser derfor ikke ændringer der kun ligger på en anden gren. Det er meningen: en skitse skal ikke hvile på arbejde der ikke er færdigt.
+   Fortsætter du en skitse, skifter du til dens gren — med samme tjek først.
+3. **Commit når noget er vist** — *"videre"*, *"næste"* — med noterne skrevet først, og kun skitsemappen:
 
-Fortsætter du en skitse, skifter du til dens gren med `git switch` — og samme regel om ucommittede ændringer gælder.
+   ```bash
+   git add docs/mockups/mockup-0003-case-overview
+   git commit -m "mockup-0003: vis oversigten med filter på status" -- docs/mockups/mockup-0003-case-overview
+   ```
 
-### Undervejs: commit når noget er vist
-
-Når konsulenten siger at noget er vist — *"det er vist"*, *"videre"*, *"næste"* — committer du skitsemappen, og kun den. Noterne skrives først, så reaktionen kommer med.
-
-```bash
-git add docs/mockups/mockup-0003-case-overview
-git commit -m "mockup-0003: vis oversigten med filter på status" -- docs/mockups/mockup-0003-case-overview
-```
-
-- **Altid den eksplicitte sti.** Aldrig `git add -A`, `git add .` eller `git commit -a`. Stien efter `--` sørger for at intet andet kommer med, heller ikke noget der lå klar i forvejen.
-- Beskeden er på dansk, i bydeform, med skitsens nummer foran.
-
-### Til sidst: push kun efter et ja
-
-Når mødet er slut, eller konsulenten beder om det, viser du linjen og spørger om du skal køre den — med grenens navn i spørgsmålet.
-
-```bash
-git push -u origin mockup-0003-case-overview
-```
-
-- **Ja** → kør den. Ja'et er brugt op bagefter; et senere push kræver et nyt.
-- **Nej, eller intet svar** → kør ingenting. Linjen står til konsulenten.
-
-Du pusher kun din egen skitsegren. Aldrig default-grenen, aldrig med `-f`, og du merger ikke.
+4. **Push kun efter et ja**, med grenens navn i spørgsmålet: `git push -u origin mockup-0003-case-overview`. Et ja gælder én gang. Kun din egen skitsegren — aldrig default-grenen, aldrig `-f`, og du merger ikke.
 
 ## Når mødet slutter
 

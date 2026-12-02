@@ -97,7 +97,7 @@ Hold noterne op mod *Færdig når*:
 
 ### 8. Triagér en rapport
 
-Åbn filen. Hvert punkt får en afgørelse under `## Afgørelser`: bliver en opgave, hører i en anden opgave, eller afvises med begrundelse. Én afgørelse kan dække flere punkter, når hvert nævnes ved nummer. Først da sættes rapporten `behandlet`.
+Åbn filen. Hvert punkt får en afgørelse under `## Afgørelser` — i ældre rapporter `## Afledte numre`: bliver en opgave, hører i en anden opgave, eller afvises med begrundelse. Én afgørelse kan dække flere punkter, når hvert nævnes ved nummer. Først da sættes rapporten `behandlet`.
 
 **En skitse er en rapport.** Ligger den kun på sin gren, `mockup-NNNN-slug`, læses noterne med `git show <gren>:docs/mockups/<mappe>/NOTER.md`, og grenen merges før triagen — med gaten i trin 9.
 

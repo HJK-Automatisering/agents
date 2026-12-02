@@ -178,7 +178,11 @@ Fordi trin 3 sikrede at `docs/design/` var ren, viser `git diff -- docs/design/d
 
 ## Rapportér hvad der ændrede sig
 
-I almindeligt dansk, ikke som en diff. Hvilke afsnit i kontrakten er nye, hvilke regler er ændret, hvad workflowet gør anderledes nu, og hvad det betyder for den måde der arbejdes. Mennesket skal kunne læse det uden at åbne filen.
+I almindeligt dansk, ikke som en diff. Mennesket skal kunne læse det uden at åbne filen.
+
+**Start med hvad der ændrer sig i måden I arbejder på** — det mennesket mærker i næste tråd: en rolle der gør noget andet end før, et trin der er kommet til eller faldet væk, en ny form på opgaven eller rapporten, noget der nu kræver et ja. Højst fem linjer, det vigtigste først. Ændrer intet sig i arbejdsformen, så sig det i én linje.
+
+Derefter de enkelte regler: hvilke afsnit i kontrakten er nye eller ændret, og hvad workflowet gør anderledes nu.
 
 Er der kommet regler der gør igangværende arbejde forkert — en ny formregel, et nyt loft — så sig det eksplicit.
 
@@ -194,7 +198,7 @@ Ikke kode. Og ikke rapporterne under `docs/` eller beslutningsloggen: de beskriv
 
 **Har udløsningsvilkåret ikke ændret sig, leder du ikke, og du siger ikke noget om det.** En liste der kommer hver gang, finder tilfældigheder og lærer folk at springe den over.
 
-**Er designstandarden bragt ajour, siger du hvad der er nyt i den**, ud fra forskellen mellem det gamle og det nye `design.md` — en ny komponent, en ændret farve. Nye regler for bundlinjen kommer ikke med standarden; de kommer med kontrakten i del 1, og du siger dem sammen med kontraktens ændringer. Og om projektet skal gøre noget: peg på hvad appens eget stylesheet eller bundlinje skal have rettet for at følge den nye udgave. Ret det ikke selv; det er kode. Sig også at hele kopien er erstattet, så en rettelse nogen måtte have committet i den, nu kun findes i git-historikken.
+**Er designstandarden bragt ajour, siger du hvad der er nyt i den**, ud fra forskellen mellem det gamle og det nye `design.md` — en ny komponent, en ændret farve, en ny regel for bundlinjen. Bundlinjens regler står under `### Bundlinje` i `design.md` og kommer med standarden. Og om projektet skal gøre noget: peg på hvad appens eget stylesheet eller bundlinje skal have rettet for at følge den nye udgave. Ret det ikke selv; det er kode. Sig også at hele kopien er erstattet, så en rettelse nogen måtte have committet i den, nu kun findes i git-historikken.
 
 **Gør workflowet noget nyt uden at udløses af noget nyt, siger du det alligevel højt.** Det er det næstvigtigste. Bringer du `docker-publish` fra skabelon-version 2 til 3, bygger det stadig kun ved tag-push, så opregningen ovenfor udløses ikke — men kalderen committer nu til `main` ved hver release, og en compose-fil der bryder reglerne, giver en rød release på et projekt der ikke har ændret andet end et tag. Sig begge dele, og peg på `## Regler for compose-filen` i det dokument du lige har skrevet til `docs/workflows/`. Foreslå at compose-filen lintes lokalt før næste release; hvordan står i samme dokument.
 
