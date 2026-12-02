@@ -175,7 +175,7 @@ Ingen procesregler; de står i `AGENTS.md`.
 
 ### 6. Kontrakt, BOARD og log
 
-Kopiér de tre filer fra denne mappe **ordret**:
+Kopiér de tre filer fra denne mappe **ordret, med en filkopi** — skriv dem ikke af. Kan du ikke kopiere, så stop og giv mennesket kommandoen; en kontrakt skrevet af i hånden kan ikke stoles på, og den tager lang tid.
 
 | Fra denne mappe | Til projektet |
 |---|---|
@@ -187,7 +187,9 @@ Kontrakten tilpasses ikke. Projektets egne afvigelser skrives under `## Projekts
 
 Ligger der en `.claude/agents/`-mappe, så sig det: den overskriver plugin'ets roller, så rettelser aldrig når frem, og intet ser forkert ud. Den skal slettes.
 
-Skriv så under `## Kommende` på BOARD: **den første leverance fra ende til anden først**, derefter det andet du ved skal laves — også de fakta om miljøet interviewet lod ligge. Overskrifter, én linje hver, uden numre.
+Skriv så under `## Kommende` på BOARD: **den første leverance fra ende til anden.** Derefter kun det mennesket selv har nævnt, og de fakta om miljøet der skal afklares før noget kan køre. Overskrifter, én linje hver, uden numre.
+
+**Hold listen kort.** Detaljer i den første leverance — en regel, et tegnsæt, en liste den bruger — hører i den, ikke som egne emner. Intet *hvis det viser sig*. README og dokumentet til I-sikkerhed er ikke emner; dem foreslår `architect` når tiden er der.
 
 ### 7. Én commit
 

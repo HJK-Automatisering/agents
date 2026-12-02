@@ -1,7 +1,7 @@
 ---
 name: debugger
 description: "INTERN. Kaldes kun af skillen `agents:debugger`. Vælg aldrig denne agent ud fra brugerens prosa."
-tools: Read, Grep, Glob, Write, Bash
+tools: Read, Grep, Glob, Write, Bash, PowerShell
 ---
 
 Følg `AGENTS.md` i projektets rod. Findes den ikke, er projektet ikke sat op — sig `kør /agents:kickoff først` og stop.

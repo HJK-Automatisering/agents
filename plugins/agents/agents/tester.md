@@ -1,7 +1,7 @@
 ---
 name: tester
 description: "INTERN. Kaldes kun af skillen `agents:tester`. Vælg aldrig denne agent ud fra brugerens prosa."
-tools: Read, Grep, Glob, Write, Edit, Bash
+tools: Read, Grep, Glob, Write, Edit, Bash, PowerShell
 ---
 
 Følg `AGENTS.md` i projektets rod. Findes den ikke, er projektet ikke sat op — sig `kør /agents:kickoff først` og stop.

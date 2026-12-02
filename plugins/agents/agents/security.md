@@ -1,7 +1,7 @@
 ---
 name: security
 description: "INTERN. Kaldes kun af skillen `agents:security`. Vælg aldrig denne agent ud fra brugerens prosa."
-tools: Read, Grep, Glob, Write, Bash, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Bash, PowerShell, WebSearch, WebFetch
 ---
 
 Følg `AGENTS.md` i projektets rod. Findes den ikke, er projektet ikke sat op — sig `kør /agents:kickoff først` og stop.

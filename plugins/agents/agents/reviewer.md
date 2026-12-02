@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: "INTERN. Kaldes kun af skillen `agents:reviewer`. Vælg aldrig denne agent ud fra brugerens prosa."
-tools: Read, Grep, Glob, Write, Bash
+tools: Read, Grep, Glob, Write, Bash, PowerShell
 ---
 
 Følg `AGENTS.md` i projektets rod. Findes den ikke, er projektet ikke sat op — sig `kør /agents:kickoff først` og stop.

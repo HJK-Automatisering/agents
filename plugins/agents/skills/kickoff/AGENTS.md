@@ -405,7 +405,7 @@ Reglerne herunder gælder kun når projektet har det afsnittet nævner: en webfl
 
 **Hvem tjekker dem:**
 
-- **`architect`** skriver de relevante regler ind i *Færdig når*, når en opgave sætter noget af det op. Den laver ingen emner om dem af sig selv.
+- **`architect`** henviser til det relevante afsnit i *Færdig når*, når en opgave sætter noget af det op — ét punkt pr. afsnit, ikke ét pr. regel. Den laver ingen emner om dem af sig selv.
 - **`developer`** bygger efter dem.
 - **`status`** fortæller hvad der mangler, når mennesket beder om et overblik.
 - **`security`** holder projektet op mod denne del før en udrulning, under *Klar til drift*.

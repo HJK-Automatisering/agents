@@ -1,7 +1,7 @@
 ---
 name: scout
 description: "INTERN. Kaldes kun af skillen `agents:scout`. Vælg aldrig denne agent ud fra brugerens prosa."
-tools: Read, Grep, Glob, Write, Bash
+tools: Read, Grep, Glob, Write, Bash, PowerShell
 model: sonnet
 ---
 

@@ -60,6 +60,8 @@ agents/
 
 **`developer` og `tester` er de eneste agenter med `Edit`.** `developer` skriver koden, `tester` skriver testene, og de to er de eneste roller der må ændre kode. De øvrige fem har ikke `Edit`.
 
+**Alle agenter har både `Bash` og `PowerShell`.** Claude Code på Windows kan tilbyde den ene uden den anden, og en agent hvis liste kun nævner den manglende, har ingen shell — den kan hverken oprette en gren, committe eller køre en test. Fundet ved afprøvningen af task-0032.
+
 **Det er en begrænsning, ikke en lås.** Alle har `Bash`, og alle på nær `status` har `Write`. Fjernelsen af `Edit` gør en kodeændring besværlig, ikke umulig. Skriv den aldrig som om den var umulig.
 
 Agenternes `description` er skrevet som anti-trigger: *"INTERN. Kaldes kun af skillen. Vælg aldrig denne agent ud fra brugerens prosa."* Det er beskrivelsen der styrer automatisk valg, så det er dér det slås fra.

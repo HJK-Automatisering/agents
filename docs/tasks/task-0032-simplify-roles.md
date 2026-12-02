@@ -158,5 +158,29 @@ intet
 developer, som aldrig retter i definitionen ovenfor.>
 
 ### Hvad er lavet
+
+Fase 1–5, én commit pr. fase. Afprøvet 2026-12-02 på en ikke-udgivet kopi
+(`agents-preview`) med `claude -p`, én tur ad gangen:
+
+| | Lille: ordtæller til eget brug | Stor: udlånsapp bag Authentik |
+|---|---|---|
+| kickoff | 2 spørgsmål, ca. 3 min, 8 filer, 1 emne på BOARD | 6 spørgsmål, ca. 4 min plus skrivning, 9 filer, 12 emner |
+| architect til plan | 2 spørgsmål, ca. 2 min, opgave på 8 punkter, ingen tests | 4 spørgsmål, ca. 4 min, opgave på 22 punkter, tests |
+| developer | 1 fil, 68 linjer, gren og commit | 10 filer, 1.131 linjer, gren og commit |
+
+Rettet undervejs: kickoff kopierer kontrakten med en filkopi og stopper hvis det
+ikke kan; BOARD får kun den første leverance og det mennesket har nævnt;
+architect henviser til et afsnit i kontraktens del 2 i stedet for at skrive
+reglerne af; architect afgør detaljer selv; alle agenter har `PowerShell` ved
+siden af `Bash`.
+
 ### Hvad er ikke lavet, og hvorfor
+
+- `tester` er ikke afprøvet. Testkørslens tilladelser lod ikke projektets
+  fortolker køre, så hverken appen eller tests kunne startes.
+- Rettelserne til architect er ikke afprøvet igen efter at de blev lavet.
+
 ### Uklart
+
+- Om beslutningsloggen skal have opgavens egne `BESLUTTET`-valg, når de også
+  står i opgaven. architect skrev dem begge steder i det lille projekt.
