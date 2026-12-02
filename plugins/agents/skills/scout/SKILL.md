@@ -1,31 +1,26 @@
 ---
-description: "Sætter scout-agenten til at kortlægge en eksisterende kodebase: stak, moduler, data, systemgrænser og de filer der bærer mest. Kører isoleret og skriver et kort."
+description: "Sætter scout-agenten til at lave et kort over en kodebase — fremmed eller projektets egen — med en første del til mennesker. Kører isoleret og skriver docs/map.md forfra."
 disable-model-invocation: true
 ---
 
 # scout
 
-Send `scout`-agenten af sted med Agent-værktøjet, `subagent_type: agents:scout`.
+Send `scout`-agenten af sted med Agent-værktøjet, `subagent_type: agents:scout`. Sig i én linje at du sender den af sted.
 
 ## Brug den når
 
-Projektet findes i forvejen, og ingen af os kender det. Typisk lige før `kickoff` på et brownfield-projekt, eller når `architect` skal interviewe i en kodebase der ikke er kortlagt.
+- Kodebasen er fremmed — typisk før `kickoff` i et projekt der allerede kører.
+- **Mennesket har mistet overblikket** over projektets egen kode, eller kortet er gammelt.
 
-**Den er ikke et trin i arbejdet.** Den er noget `architect` sender af sted når den mangler grundlag — som at slå noget op. Er projektet vores eget og velkendt, er den spild af tid.
+Kan kaldes når som helst. Den læser mange filer, og det er derfor den kører i sit eget vindue: du får kortet, ikke de to hundrede opslag.
 
 ## Giv den
 
-- **Hvor dybt.** Som standard: nok til at kunne arbejde i projektet. Skal den dække et bestemt hjørne grundigt, så sig det.
-- Hvad du allerede ved, så den ikke bruger tid på det.
-
-## Husk
-
-Den læser mange filer. **Det er hele grunden til at den kører i sit eget vindue** — du vil ikke have to hundrede filopslag i din kontekst. Det er den samme grund til at alle rapportroller er agenter: du får resultatet, ikke arbejdet.
-
-Den **dømmer ikke**. Ser den noget der ser forkert ud, noterer den det uden vurdering. Det er `security` og `reviewer` der bedømmer, og dig der afgør.
+- Hvor dybt: som standard nok til at forstå og arbejde i projektet. Skal et bestemt hjørne dækkes grundigt, så sig det.
+- Hvad du allerede ved.
 
 ## Bagefter
 
-Kortet ligger i `docs/map.md`. Det er ikke en rapport med fund der skal behandles — det er et grundlag. Det får ikke status, og det afføder ikke numre af sig selv.
+Sig i én linje at kortet ligger i `docs/map.md`, og giv mennesket kortets første del, *Til dig*, med dine egne ord.
 
-Men **kortets `Ikke undersøgt`-liste skal kvitteres**, ellers bliver den til huller ingen husker. Hvert punkt: afklaret, bevidst accepteret, eller sit eget nummer.
+Kortet er grundlag. Det får ingen status, og hverken fundene eller *Ikke undersøgt* skal afgøres. Ser mennesket noget der skal laves, er det et nyt emne.

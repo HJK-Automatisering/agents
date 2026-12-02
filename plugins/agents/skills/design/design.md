@@ -33,7 +33,7 @@ Appen bruger `docs/design/design.css` som den er: direkte, eller kopieret ind ve
 <link rel="stylesheet" href="app.css">
 ```
 
-Appen leverer `design.css` og sine egne stylesheets efter kontraktens regel, så en ny udgave bruges uden Ctrl+F5. Reglen står i projektets `AGENTS.md`, under `### En ny udgave uden Ctrl+F5` i `## En webflades filer`.
+Appen leverer `design.css` og sine egne stylesheets efter kontraktens regel, så en ny udgave bruges uden Ctrl+F5. Reglen står i projektets `AGENTS.md`, under `## En webflades filer`.
 
 Sæt `class="hjk-page"` på `<body>` for at give siden standardens baggrund, tekstfarve og skrift. Det er valgfrit; komponenterne virker også uden.
 
@@ -169,7 +169,22 @@ Den aktuelle side markeres med `aria-current="page"`. Topbjælken folder sig på
 
 - **Nederst på hver side**, som sidste element i `<body>` og uden for `<main>`. Så er den sidens `contentinfo` for skærmlæsere.
 - Lille, dæmpet og centreret tekst med en tynd linje over. Adressen er et understreget link i primærfarven.
-- **Teksten og værdierne er faste.** `TEAMNAVN`, `EMAIL`, `APPNAVN` og `X.Y.Z` står for værdier der sættes ind. Reglen — teksten, nøglerne, og hvor værdierne kommer fra — står i projektets `AGENTS.md`, under `### Bundlinjen er fast` i `## Webflader og designstandarden`.
+- **Teksten er fast, i alle løsninger:** *Udviklet af TEAMNAVN. Ved udfordringer kontakt EMAIL. Version X.Y.Z*. Skriv den ikke om, og tilføj intet.
+
+| I teksten | Nøgle | Hvor værdien kommer fra |
+|---|---|---|
+| `TEAMNAVN` | `TEAM_NAME` | Påkrævet indstilling på stakken |
+| `EMAIL` | `CONTACT_EMAIL` | Påkrævet indstilling på stakken. Samme variabel som stakkens kontaktlabel, se `## En stak og dens kontaktperson` i projektets `AGENTS.md` |
+| `X.Y.Z` | `APP_VERSION` | Bygget ind i imaget af `docker-publish` |
+| `APPNAVN` | — | Appens navn, skrevet som tekst i koden |
+
+- **`TEAM_NAME` og `CONTACT_EMAIL` er påkrævede.** De står i `.env.example` uden værdi og i compose-filen som `${TEAM_NAME}` og `${CONTACT_EMAIL}`. Værdierne sættes kun på stakken — aldrig i koden, compose-filen eller repoet.
+- **Appen nægter at starte** når en af de to mangler eller er tom. Loggen siger hvilken nøgle der mangler, aldrig en værdi.
+- **Versionen skrives aldrig fast i koden.** Er `APP_VERSION` tom, fx ved lokal kørsel, udelades *. Version X.Y.Z*, og teksten slutter efter adressen.
+- **Værdierne læses på serveren**, og bages aldrig ind i en statisk fil ved build.
+- **Værdierne sættes ind som tekst, aldrig som HTML** — med stakkens almindelige escaping, både i teksten og i linkets `href`.
+- **Adressen er et `mailto:`-link** med emnet *Angående APPNAVN*, procentkodet som i eksemplet ovenfor.
+- **Efterprøvning** sker med HTTP-kald mod appens egen server, ikke i en browser.
 
 ## Tilgængelighed
 

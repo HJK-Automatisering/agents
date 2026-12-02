@@ -1,31 +1,24 @@
 ---
-description: "Sætter tester-agenten til at prøve sammenhængen og funktionaliteten i koden. Kører isoleret, skriver en rapport til architect, og retter ingenting. Den kører ikke pr. opgave."
+description: "Sætter tester-agenten til at skrive de tests en opgave beder om, eller til at prøve sammenhængen på tværs og skrive en rapport. Den eneste rolle der skriver testkode. Rører aldrig produktionskoden."
 disable-model-invocation: true
 ---
 
 # tester
 
-Send `tester`-agenten af sted med Agent-værktøjet, `subagent_type: agents:tester`.
+Send `tester`-agenten af sted med Agent-værktøjet, `subagent_type: agents:tester`. Sig i én linje at du sender den af sted, og hvilket job den har.
 
-## Brug den når
+## Job 1 — tests til en opgave
 
-Der er noget at prøve **på tværs**. Flere opgaver er bygget, og spørgsmålet er om de hænger sammen og gør det de skal.
+**Brug den når** `developer` er tilbage, og opgavens *Færdig når* beder om tests. Det spørger du ikke om igen — mennesket sagde ja til dem i planen.
 
-**Den kører ikke pr. opgave.** En opgave der leverer én fil, får ikke en testrunde fordi den blev bygget. Det er dig og mennesket der afgør om der skal prøves nu — spørg, med din anbefaling.
+**Giv den:** stien til opgavefilen og grenens navn, og sig at det er job 1.
 
-## Giv den
+**Bagefter:** fejler en test, sendes `developer` tilbage på samme opgave med testens navn og fejlbeskeden. Efter to runder spørger du mennesket. Består de, giver du mennesket opsummeringen.
 
-- **Hvad der skal prøves.** Som standard: sammenhængen i det der er bygget siden sidste rapport. Skal et bestemt flow dækkes, så sig det.
-- Hvad du allerede ved, så den ikke bruger tid på det.
+## Job 2 — sammenhængen på tværs
 
-## Husk
+**Brug den når** der er noget at prøve på tværs — typisk efter en samlet leverance. Ikke fordi en opgave blev bygget. Spørg mennesket først, med din anbefaling.
 
-**Den skriver ikke tests.** Den kører hvad der findes, prøver systemet, læser koden, og skriver hvad der ikke holder. Skal der være en maskinel kontrol, er **det en opgave** til `developer` — og den beslutning er din og menneskets, ikke agentens.
+**Giv den:** hvad der skal prøves — som standard det der er bygget siden sidste rapport — og sig at det er job 2.
 
-Det er den ændring der gør at et nummer ikke længere kan vokse til et testapparat af sig selv.
-
-**Den kan ikke spørge.** Kan den ikke afgøre om noget er en fejl eller et bevidst valg, skriver den det under `Uklart` og returnerer.
-
-## Bagefter
-
-Læs rapporten. **Hvert fund skal have en afgørelse** — bliver en opgave, afvises med begrundelse i loggen, eller hører i et andet nummer. Først derefter sætter du rapporten til `behandlet`.
+**Bagefter:** hvert punkt i rapporten får en afgørelse under `## Afgørelser`. Skal der en test til, er det en opgave med testen i *Færdig når*.

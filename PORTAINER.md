@@ -120,6 +120,11 @@ Det er den mindste adgang der virker, og det er med vilje.
     sender adressen en ugentlig rapport om sårbarheder og en morgenmail om
     containere der er gået ned. Uden den får stacken ingen mail, og intet
     siger det. Har appen bundlinjen, viser den samme adresse.
+
+    Har appen bundlinjen fra designstandarden, skal den også have
+    **`TEAM_NAME`**, med navnet på teamet der har udviklet den. Appen nægter
+    at starte uden `TEAM_NAME` og `CONTACT_EMAIL`, og loggen siger hvilken
+    der mangler.
 31. Vælg organisationens registry under **Select registries**. Det er det
     der lader Portainer logge ind på `ghcr.io` og pulle imaget. Står der
     intet at vælge, er registryet ikke givet adgang til miljøet; det gør
