@@ -176,9 +176,16 @@ siden af `Bash`.
 
 ### Hvad er ikke lavet, og hvorfor
 
-- `tester` er ikke afprøvet. Testkørslens tilladelser lod ikke projektets
-  fortolker køre, så hverken appen eller tests kunne startes.
-- Rettelserne til architect er ikke afprøvet igen efter at de blev lavet.
+- `tester` er afprøvet i det store projekt efter at testkørslen fik fri
+  PowerShell: 26 tests, alle grønne, committet på opgavens gren. Det kræver at
+  hele PowerShell-værktøjet er tilladt; et mønster som
+  `PowerShell(.venv\Scripts\python.exe *)` matcher ikke. Brugere der kører
+  rollerne uden at sidde ved tilladelsesprompten, møder det samme.
+- Henvisningen til kontraktens afsnit i *Færdig når* er set virke i en ny
+  architect-session. Udvidelsen til workflow-dokumenternes regler er ikke kørt
+  igen.
+- Afprøvningen fandt også at developer forsøgte `Stop-Process -Name python`.
+  Kontrakten forbyder det nu.
 
 ### Uklart
 
