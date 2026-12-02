@@ -1,5 +1,5 @@
 ---
-kontrakt-version: 31
+kontrakt-version: 32
 ---
 
 # AGENTS.md — fælles kontrakt

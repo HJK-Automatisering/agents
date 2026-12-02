@@ -26,6 +26,77 @@ om en genstart af klienten før den nye udgave er i brug.
 
 ---
 
+## 2.0.0
+
+Rollerne er skrevet om, så de laver mindre, og så du kan se hvad der sker.
+Kontrakten er bumpet fra version 31 til 32, og designstandarden fra 4 til 5.
+**Kør `/agents:update` i hvert projekt.** Den fortæller selv hvad der ændrer sig.
+
+### Det du mærker
+
+- **Lille eller stort.** `architect` foreslår om arbejdet er lille eller stort,
+  og du afgør. Noget lille får højst ét spørgsmål og en kort opgave.
+- **Planen før der bygges.** Du ser hvad der bygges, hvad der ikke røres, og om
+  der skrives tests. Intet bygges før du siger ja.
+- **Én linje når en rolle sendes af sted, og én når den er tilbage.**
+- **En opsummering bagefter:** hvad blev lavet, hvorfor, hvad blev ikke lavet,
+  hvor stort er det i filer og linjer, og hvordan du prøver det.
+- **Gennemgang på forlangende.** Bed `architect` forklare det byggede. Skal noget
+  rettes, er det en ny opgave.
+- **Samling.** Hænger flere emner sammen, foreslår `architect` at bygge dem som
+  én opgave.
+
+### Rollerne
+
+- **`developer`** bygger det mindste der opfylder *Færdig når*, og skriver sine
+  valg i opgaven. Den skriver ikke længere tests.
+- **`tester`** skriver al testkode, og kun når planen siger tests.
+- **`reviewer`** finder hvad der kan fjernes eller forenkles. Tjekket mod
+  kontraktens driftsregler er flyttet til `security`.
+- **`security`** har to dele: sikkerhed, og om løsningen er klar til drift.
+- **`debugger`** bruges kun når ingen kender årsagen til en fejl.
+- **`scout`** kan også kortlægge jeres egen kode, når I har mistet overblikket.
+  Kortets første del er skrevet til et menneske.
+- **`status`** siger også hvad projektet mangler efter kontrakten, og hvilke
+  tilbud fra plugin'et det kan vælge. Intet bliver et emne, før du beder om det.
+- **`kickoff`** skriver omkring otte filer i én commit. README og dokumentet til
+  I-sikkerhed venter, til der er noget at beskrive, og mapperne oprettes når de
+  bruges.
+
+### Mindre at læse
+
+Kontrakten er skåret fra omkring 9.000 til 5.000 ord og har to dele: en kerne
+alle roller bruger, og driftsreglerne, som kun gælder når projektet har det de
+handler om. Beslutningsloggen får kun valg der ændrer løsningen; et afvist fund
+begrundes i rapporten. Rapporternes afsnit *Afledte numre* hedder nu
+*Afgørelser*. Ældre rapporter virker stadig.
+
+`GUIDE.md` og `OPSAETNING.md` er fjernet. `README.md` har det I skal bruge:
+installation, opdatering, hvordan det fungerer, og hvordan et projekt tilpasser
+reglerne.
+
+### Bundlinjen følger designstandarden
+
+Bundlinjens regler er flyttet fra kontrakten ind i `docs/design/design.md`. Selve
+reglerne er de samme. `/agents:update` henter den nye udgave af standarden i
+projekter der har den.
+
+### Agenterne har en shell på Windows
+
+Alle agenter har nu både `Bash` og `PowerShell`. På en maskine hvor Claude Code
+kun tilbyder PowerShell, havde de før ingen shell: `developer` kunne hverken
+oprette en gren eller committe. Agenterne stopper også kun de processer de selv
+har startet, ved deres proces-id.
+
+### Igangværende arbejde
+
+- En opgave der er i gang, og hvis *Færdig når* har tests: `developer` skriver dem
+  ikke længere. `architect` sender `tester` af sted bagefter.
+- Et `## Åbne punkter` i `docs/projekt.md` fra en ældre udgave lukkes af
+  `/agents:update`, ét punkt ad gangen.
+
+---
+
 ## 1.12.0
 
 Kontrakten er bumpet fra version 30 til 31, og `docker-publish` fra
