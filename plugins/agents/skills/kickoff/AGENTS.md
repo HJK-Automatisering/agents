@@ -269,6 +269,15 @@ Først når hvert punkt har en afgørelse, sættes rapporten til `behandlet`. En
 
 Den får ikke afviste fund — de står i rapporten. Og ikke de små valg i en opgave — de står i opgaven.
 
+## README
+
+`README.md` er til dem der skal bruge, drive eller overtage projektet. Den skrives først når der er noget at køre.
+
+- **Dansk, almindeligt sprog**, til en kollega der ikke har været med. Ingen navne fra koden.
+- **Den siger:** hvad projektet gør og for hvem, hvordan man kører og opdaterer det, hvilke nøgler fra `.env.example` der skal sættes — aldrig værdierne — og hvor man læser mere.
+- **Den siger ikke** hvordan koden er bygget op, eller hvordan rollerne arbejder. Det står i `CLAUDE.md` og `AGENTS.md`.
+- **Den passer med det der er bygget.** `architect` retter den på opgavens gren, når opgaven har ændret hvad en bruger ser, gør eller skal sætte op.
+
 ## Trådlukning
 
 **Gælder `architect` og `kickoff`.** Tråden lukkes når den rummer viden filerne ikke gør, og den skal ud før tråden slutter.

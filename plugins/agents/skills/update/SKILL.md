@@ -53,11 +53,9 @@ Overskriv den ikke i tavshed. Nogen kan have haft en grund.
 
 Kontrakten beskriver hvilke mapper der findes under `docs/`. Ændrer den sig, kan projektet stå med en kontrakt der beskriver en struktur det ikke har — og så peger hver rolle på filer der ikke findes.
 
-Kig efter begge dele:
+**Kig efter mapper projektet har, som den nye kontrakt ikke nævner.** De bærer indhold nogen har skrevet.
 
-- **Mapper den nye kontrakt nævner, som ikke findes** i projektet. **Undtaget er det der oprettes efter behov** — en mappe eller fil som den rolle der skriver i den, selv opretter første gang den bruges. I dag er det `docs/mockups/`, `docs/workflows/`, `docs/design/` og `docs/map.md`. Kendetegnet er at `kickoff` ikke lægger dem ind, når projektet sættes op. At sådan en mangler, betyder kun at rollen ikke er brugt endnu, og det er ikke en forskel.
-  **`docs/sikkerhed.md` er heller ikke en forskel, når den mangler.** Den udfyldes; den kopieres ikke. I et projekt der kører, gør `architect` den til et emne og skriver den med mennesket. Du opretter den ikke. Undtagelsen gælder kun det der mangler: har projektet sådan en mappe, og er den omdøbt eller væk i den nye kontrakt, er det næste punkt.
-- **Mapper projektet har, som den nye kontrakt ikke nævner** — de bærer indhold nogen har skrevet.
+Det modsatte er ikke en forskel. Hver mappe under `docs/` oprettes af den rolle der først skriver i den, og `README.md` og `docs/sikkerhed.md` skrives når projektet er nået dertil. At noget den nye kontrakt nævner, ikke findes, betyder kun at det ikke er brugt endnu. Du opretter det ikke.
 
 Er der forskel, **stop før du skriver.** Vis den i almindeligt dansk: hvilke mapper hedder noget andet nu, hvor mange filer der ligger i de gamle, og hvad der sker hvis de bliver liggende.
 
@@ -72,6 +70,18 @@ Er der ingen forskel, går du videre uden at nævne det.
 ### 5. Erstat
 
 Skriv plugin'ets kontrakt til projektets `AGENTS.md`, og indsæt de bevarede afvigelser i `## Projektspecifikke afvigelser`.
+
+### 6. Et gammelt `## Åbne punkter`
+
+Gør det også når kontrakten var ajour. Ældre projektdokumenter har et afsnit `## Åbne punkter` i `docs/projekt.md`, med linjer på formen `ÅBENT: <spørgsmål>`. Afsnittet er udgået: åbent arbejde står på BOARD, og et svar står i beslutningsloggen eller i en opgave.
+
+Findes det, går du det igennem med mennesket, ét punkt ad gangen. Hvert punkt får én af tre:
+
+- **Afgjort undervejs** — svaret står i loggen eller i en afsluttet opgave. Sig hvor, og stryg punktet.
+- **Åbent, og det blokerer** — spørg, og skriv svaret i beslutningsloggen.
+- **Åbent, men det blokerer ikke** — skriv det som et emne under `## Kommende` på `docs/BOARD.md`, formuleret som det der skal gøres.
+
+Slet afsnittet, når hvert punkt har fået én af de tre.
 
 ## Del 2 — workflows
 
@@ -190,7 +200,7 @@ Ikke kode. Og ikke rapporterne under `docs/` eller beslutningsloggen: de beskriv
 
 ## Du må ikke
 
-- Røre andet end de tre slags kopier: projektets `AGENTS.md`, de installerede workflow-filer og deres dokumenter i `docs/workflows/`, og designstandardens tre filer i `docs/design/` — `design.md`, `design.css` og `eksempel.html`. Ikke `BOARD.md`, ikke beslutningsloggen, ikke `CLAUDE.md`, ikke kode.
+- Røre andet end de tre slags kopier: projektets `AGENTS.md`, de installerede workflow-filer og deres dokumenter i `docs/workflows/`, og designstandardens tre filer i `docs/design/` — `design.md`, `design.css` og `eksempel.html`. Ikke `CLAUDE.md`, og ikke kode. Den eneste undtagelse er et gammelt `## Åbne punkter` — del 1, trin 6 — hvor du skriver i `docs/projekt.md`, `docs/BOARD.md` og beslutningsloggen.
 - Skrive i `docs/design/` når der er ucommittede ændringer i mappen, eller når `design.md` mangler. Se del 3, trin 1 og 3.
 - **Flytte, omdøbe eller oprette mapper under `docs/`.** Se del 1, trin 4. Du opdager forskellen og lægger vejene frem; valget er menneskets.
 - Kaste projektets afvigelser væk, eller dets egne indstillinger under `with` i noget job — heller ikke `service`.
