@@ -1,5 +1,5 @@
 ---
-kontrakt-version: 32
+kontrakt-version: 33
 ---
 
 # AGENTS.md — fælles kontrakt
@@ -31,7 +31,7 @@ Ved konflikt: rollefilen bestemmer *hvad* der skal laves, denne fil bestemmer *h
 | `kickoff` | i menneskets tråd | mennesket, én gang pr. projekt | `docs/projekt.md`, `CLAUDE.md`, kontrakten og skelettet |
 | `architect` | i menneskets tråd | mennesket | opgaver, planer og opsummeringer. `README.md` og `docs/sikkerhed.md` når der er noget at beskrive |
 | `developer` | agent | `architect` | koden, og noter i opgavefilen |
-| `tester` | agent | `architect` | testkode til en opgave, eller en rapport i `docs/tests/` |
+| `tester` | agent | `architect`, når mennesket beder om det | testkode før en større udgivelse, eller en rapport i `docs/tests/` |
 | `security` | agent | `architect` | rapport i `docs/securities/` |
 | `reviewer` | agent | `architect` | rapport i `docs/reviews/` |
 | `debugger` | agent | `architect` | rapport i `docs/debugs/` |
@@ -166,7 +166,6 @@ Plan for task-0012 — sagslisten kan eksporteres
 
 Bygger:      En knap der henter den viste liste som CSV, med de samme filtre
 Rører ikke:  databasen, login, de andre sider
-Tests:       ingen
 Færdig når:  3 punkter, se opgaven
 ```
 
@@ -180,15 +179,17 @@ Færdig når:  3 punkter, se opgaven
 
 ### Tests
 
-**Tests skrives kun når *Færdig når* beder om det.** `architect` foreslår dem i planen når opgaven har logik hvor en fejl koster noget: beregninger, omformning af data, sletning, adgang.
+**En opgave har ingen tests.** Forløbet er planen, `developer` og opsummeringen, og *Færdig når* har ingen testpunkter. `developer` kører de tests der findes for det den har rørt, og linteren — ikke hele suiten.
 
-**`tester` skriver al testkode.** Den skrives efter `developer`, på samme gren, af én der vil have koden til at knække. Fejler en test, sendes `developer` tilbage på samme opgave — opgaven er ikke bygget før *Færdig når* holder. Efter to runder spørger `architect` mennesket.
+**`tester` kører kun når mennesket beder om det.** `architect` foreslår den ét sted: før en udgivelse der hæver første eller andet tal i versionsnummeret, `0.3.0` eller `1.0.0` — ikke ved en rettelse som `0.2.1`. Har projektet ingen versionsnumre, før en udrulning. Én linje med ja eller nej, sammen med `security`.
 
-`developer` kører de tests der findes for det den har rørt, og linteren. **Hele suiten er `tester`s.**
+**`tester` skriver al testkode, og kun til regler hvor en fejl ikke kan ses, når mennesket prøver funktionen, og hvor den koster noget:** en beregning, en tærskel, data der omformes, slettes eller maskeres, adgang. Ikke udseende, tekst eller markup. Den skriver de færreste tests der fejler hvis reglen brydes — typisk én pr. regel.
+
+**Fejler en test,** bliver alle fejlene til én opgave til `developer`. Ingen runder frem og tilbage.
 
 ### Opsummeringen
 
-Når `developer` — og `tester`, hvis opgaven har tests — er tilbage, fortæller `architect` mennesket hvad der er sket:
+Når `developer` er tilbage, fortæller `architect` mennesket hvad der er sket:
 
 ```
 task-0012 er bygget — sagslisten kan eksporteres

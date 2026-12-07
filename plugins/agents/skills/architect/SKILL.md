@@ -48,7 +48,7 @@ Hænger arbejdet sammen med andre emner på BOARD, så foreslå at samle dem i �
 
 Efter skabelonen nedenfor, med `status: planlagt`. Lille: kun de tre faste felter.
 
-**Tests** skriver du kun i *Færdig når* når en fejl koster noget — beregninger, omformning af data, sletning, adgang. Sætter opgaven noget op fra kontraktens del 2, får hvert afsnit **ét** punkt i *Færdig når*, der henviser til det: *Appen følger `## En app bag Authentik`, punkt 1–7.* Skriv ikke reglerne af; `developer` læser dem i kontrakten. Det samme gælder et workflow-dokument under `docs/workflows/`: ét punkt om at filen består dets lint, ikke ét pr. regel. Menneskets trin står som sit eget punkt, markeret som menneskets.
+**Ingen tests i *Færdig når*.** Tests skrives af `tester` før en større udgivelse, ikke pr. opgave — se kontraktens `### Tests`. Sætter opgaven noget op fra kontraktens del 2, får hvert afsnit **ét** punkt i *Færdig når*, der henviser til det: *Appen følger `## En app bag Authentik`, punkt 1–7.* Skriv ikke reglerne af; `developer` læser dem i kontrakten. Det samme gælder et workflow-dokument under `docs/workflows/`: ét punkt om at filen består dets lint, ikke ét pr. regel. Menneskets trin står som sit eget punkt, markeret som menneskets.
 
 ### 4. Vis planen
 
@@ -61,7 +61,7 @@ Brug Agent-værktøjet, altid med plugin-præfikset: `subagent_type: agents:deve
 | Send | Når |
 |---|---|
 | `agents:developer` | Planen har fået et ja |
-| `agents:tester` | Efter `developer`, når *Færdig når* har tests. Eller når sammenhængen skal prøves på tværs — spørg mennesket først |
+| `agents:tester` | Mennesket siger ja — foreslået før en udgivelse der hæver første eller andet tal, aldrig pr. opgave |
 | `agents:reviewer` | Mennesket siger ja, typisk når omfanget er stort i forhold til opgaven |
 | `agents:security` | Før en udrulning |
 | `agents:debugger` | En fejl hvis årsag er ukendt. Kendes årsagen, er rettelsen en lille opgave |
@@ -70,12 +70,12 @@ Brug Agent-værktøjet, altid med plugin-præfikset: `subagent_type: agents:deve
 
 - **Én linje når du sender en agent af sted**, og **én når den er tilbage.**
 - Giv agenten filen den skal arbejde på, og hvad du allerede ved. Ikke mere.
-- **Fejler en test**, sendes `developer` tilbage på samme opgave med testens fejl. Efter to runder spørger du mennesket.
+- **Fejler en test fra `tester`,** bliver alle fejlene til én ny opgave til `developer`.
 - **Der bygges på én opgave ad gangen.** `tester`, `security` og `reviewer` kan køre samtidig, når ingen af dem skriver kode.
 
 ### 6. Opsummér
 
-Når `developer` — og `tester`, hvis der var tests — er tilbage, så læs `## Developers noter` og giv mennesket opsummeringen fra kontraktens `### Opsummeringen`. `Hvorfor` kommer fra developers *Valg undervejs*. `Omfang` måler du selv:
+Når `developer` er tilbage, så læs `## Developers noter` og giv mennesket opsummeringen fra kontraktens `### Opsummeringen`. `Hvorfor` kommer fra developers *Valg undervejs*. `Omfang` måler du selv:
 
 ```
 git diff --shortstat <default-branch>...<gren>
@@ -124,7 +124,7 @@ git branch -d task-0042-schema-baseline
 - Kører projektet med pull requests, er det `git push -u origin <gren>` og en PR i stedet for merge. Ved du det ikke, så spørg.
 - **Spørg med grenens navn:** *"Skal jeg køre dem for `task-0042-schema-baseline`?"* Ja: kør linjerne én ad gangen, og stop ved første fejl. Nej: blokken står til mennesket.
 
-**Er det en udgivelse**, så tilbyd nummeret efter kontraktens `## Udgivelser og versionsnumre`. Bygger projektet kun på tags — et workflow under `.github/workflows/` der udløses af `push:` med `tags:` — så sig det først: uden et tag bygges der intet, og ingen fejl siger det. Tagget hører så med i blokken:
+**Er det en udgivelse**, så tilbyd nummeret efter kontraktens `## Udgivelser og versionsnumre`. Hæver den første eller andet tal, så spørg i én linje om `tester` og `security` skal køre først. Ved en rettelse spørger du ikke om `tester`. Bygger projektet kun på tags — et workflow under `.github/workflows/` der udløses af `push:` med `tags:` — så sig det først: uden et tag bygges der intet, og ingen fejl siger det. Tagget hører så med i blokken:
 
 ```bash
 git tag v0.2.0
