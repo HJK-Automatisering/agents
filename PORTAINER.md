@@ -9,9 +9,9 @@ står i workflow-dokumentet `docs/workflows/docker-publish.md` i app-repoet
 under *Opsætning af stacken i Portainer*. Den her er kun klikkene.
 
 `<app>` nedenfor er appens navn, det samme som repoet hedder. Brug det
-samme navn hele vejen — til kilden, til tokenet og til stacken — så det kan
-ses hvad der hører sammen. `<org>` er organisationens navn på GitHub; hos
-os er det `HJK-automatisering`, hos andre noget andet.
+samme navn hele vejen — til kilden og til stacken — så det kan ses hvad der
+hører sammen. `<org>` er organisationens navn på GitHub; hos os er det
+`HJK-automatisering`, hos andre noget andet.
 
 ## Før du begynder
 
@@ -26,7 +26,10 @@ os er det `HJK-automatisering`, hos andre noget andet.
   Portainers administratorer, og så er vedligeholdet deres. Hører løsningen
   til en forvaltning, er det forvaltningen der vedligeholder den, og så
   skal forvaltningens team eje både kilden og stacken.
-- Du har to vinduer: Portainer og GitHub. Du skifter mellem dem undervejs.
+
+Du skal ikke lave et token i GitHub. Portainer læser alle organisationens
+repos med ét fælles login, som den der administrerer
+Portainer ejer og fornyer.
 
 ## Del 1 — Git-kilden i Portainer
 
@@ -37,76 +40,36 @@ Kilden er Portainers adgang til app-repoet. Den læser kun; den skriver aldrig.
 3. Skriv `<app>` i **Source Name**.
 4. Indsæt repoets adresse i **Repository URL**, på formen
    `https://github.com/<org>/<app>`. Uden `.git` til sidst.
-5. Vælg **GitHub** som **Git Provider**. Feltet *Authorization type*
-   forsvinder; GitHub bruger altid token.
-6. Skriv dit **GitHub-brugernavn** i **Username**. Dit Portainer-brugernavn
-   virker også, fordi GitHub ikke læser feltet når adgangskoden er et token,
-   men GitHub-navnet gør det tydeligt hvis token det er, den dag det udløber.
-7. Lad vinduet stå åbent. Adgangskoden er et token, som laves i GitHub nu.
+5. Vælg **GitHub** som **Git Provider**.
+6. Vælg det fælles login i stedet for at skrive brugernavn
+   og adgangskode. Står det ikke til valg, eller fejler kilden i trin 8 med
+   en adgangsfejl, er repoet ikke dækket af login'et. Det retter den der
+   administrerer Portainer; lav ikke et token selv.
+7. Slå **Enable polling** til, og sæt intervallet til `5m`. Det er den
+   længste ventetid fra en release committer til Portainer udruller den.
+   Webhook er ikke en mulighed: GitHub kan ikke nå serveren.
+8. Klik **Continue**.
 
-## Del 2 — Tokenet i GitHub
+   Næste skridt er **Ownership**: hvem der skal vedligeholde kilden. Hører
+   løsningen til en forvaltning, vælger du **Restricted** og
+   forvaltningens team under **Authorized teams**. Lad den kun stå på
+   **Administrators**, hvis det er Portainers administratorer der skal
+   vedligeholde løsningen; ingen andre kan så rette kilden. Klik derefter
+   **Create**.
 
-Et *fine-grained* token med læseadgang til det ene repo og intet andet.
-Det er den mindste adgang der virker, og det er med vilje.
+## Del 2 — Stacken
 
-8. Åbn GitHub i et nyt vindue, og log ind med din egen bruger.
-9. Klik på dit brugerikon øverst til højre, og vælg **Settings**.
-10. Klik på **Developer settings** nederst i menuen til venstre.
-11. Åbn **Personal access tokens**, og vælg **Fine-grained tokens**.
-12. Klik på **Generate new token**.
-13. **Token name**: `portainer-<app>`. Så kan tokenet findes igen ud fra
-    kilden i Portainer, og omvendt.
-14. **Resource owner**: `<org>`, organisationen. Står den ikke på
-    listen, tillader den ikke fine-grained tokens endnu, og det skal en
-    organisationsadministrator slå til først. Kræver organisationen
-    godkendelse af tokens, virker tokenet først når en administrator har
-    godkendt det; indtil da fejler kilden i Portainer med en adgangsfejl.
-15. **Expiration**: 366 dage, det længste GitHub tilbyder. **Sæt en
-    påmindelse i din kalender nu**, 14 dage før udløb. Når tokenet udløber,
-    stopper udrulningerne stille: Actions er grøn, Portainer henter bare
-    ikke noget nyt, og ingen får besked.
-16. **Repository access**: **Only select repositories**, og vælg `<app>`.
-    Ikke *All repositories*. Tokenet skal kun kunne læse det ene repo.
-17. Klik på **Add permissions** under *Repository permissions*, og vælg
-    **Contents**.
-18. Kontrollér at **Contents** står med **Access: Read-only**. *Metadata*
-    kommer med automatisk som read-only; det er GitHubs krav, ikke vores.
-    Intet andet skal vælges.
-19. Klik på **Generate token** nederst. GitHub viser en opsummering og
-    spørger igen; klik **Generate token** en gang til.
-20. **Kopiér tokenet med det samme.** Det vises kun denne ene gang. Lukker
-    du siden, må du lave et nyt.
-
-## Del 3 — Færdiggør kilden
-
-21. Tilbage i Portainer: indsæt tokenet i **Password**.
-22. Slå **Enable polling** til, og sæt intervallet til `5m`. Det er den
-    længste ventetid fra en release committer til Portainer udruller den.
-    Webhook er ikke en mulighed: GitHub kan ikke nå serveren.
-23. Klik **Continue**. Fejler det med en adgangsfejl, er det tokenet:
-    forkert repo valgt i trin 16, manglende godkendelse fra trin 14, eller en
-    fejl i indsætningen. Lav det om i GitHub; gæt ikke.
-
-    Næste skridt er **Ownership**: hvem der skal vedligeholde kilden. Hører
-    løsningen til en forvaltning, vælger du **Restricted** og
-    forvaltningens team under **Authorized teams**. Lad den kun stå på
-    **Administrators**, hvis det er Portainers administratorer der skal
-    vedligeholde løsningen; ingen andre kan så rette kilden. Klik derefter
-    **Create**.
-
-## Del 4 — Stacken
-
-24. Klik på **Stacks** i menuen, og dernæst **Add stack**.
-25. Skriv navnet i **Name**: `<app>`.
-26. Vælg **Repository** under **Build method**. Ikke *Web editor*, ikke
+9. Klik på **Stacks** i menuen, og dernæst **Add stack**.
+10. Skriv navnet i **Name**: `<app>`.
+11. Vælg **Repository** under **Build method**. Ikke *Web editor*, ikke
     *Upload*.
-27. Vælg kilden fra trin 3 under **Source**.
-28. Kontrollér at **Repository reference** peger på `main`, skrevet
+12. Vælg kilden fra trin 3 under **Source**.
+13. Kontrollér at **Repository reference** peger på `main`, skrevet
     `refs/heads/main`. Det er den gren deploy-jobbet committer til. Et tag
     eller en anden gren giver en stack der aldrig opdateres.
-29. Ret **Compose path** til `deploy/docker-compose.yml`. Standardværdien
+14. Ret **Compose path** til `deploy/docker-compose.yml`. Standardværdien
     er en anden, og med den finder Portainer ingen fil.
-30. Variablerne. Enten **Load variables from .env file** med en fil fra din
+15. Variablerne. Enten **Load variables from .env file** med en fil fra din
     egen maskine, eller **Add an environment variable** én ad gangen, med
     navn præcis som i `${NØGLE}` i compose-filen. En variabel der mangler,
     giver ingen fejl: Docker Compose sætter den til tom, og appen starter
@@ -125,34 +88,34 @@ Det er den mindste adgang der virker, og det er med vilje.
     **`TEAM_NAME`**, med navnet på teamet der har udviklet den. Appen nægter
     at starte uden `TEAM_NAME` og `CONTACT_EMAIL`, og loggen siger hvilken
     der mangler.
-31. Vælg organisationens registry under **Select registries**. Det er det
+16. Vælg organisationens registry under **Select registries**. Det er det
     der lader Portainer logge ind på `ghcr.io` og pulle imaget. Står der
     intet at vælge, er registryet ikke givet adgang til miljøet; det gør
     den der administrerer Portainer, ikke du.
-32. Lad **Re-pull image** og **Force redeployment** stå slået fra, hvis
+17. Lad **Re-pull image** og **Force redeployment** stå slået fra, hvis
     felterne vises. Versionstags flytter sig aldrig, så der er intet at
     hente igen, og en tvungen genudrulning genstarter containerne hvert
     interval uden grund.
-33. Klik på **Deploy the stack**. Udrulningen kører i baggrunden. At siden
+18. Klik på **Deploy the stack**. Udrulningen kører i baggrunden. At siden
     svarer, betyder at anmodningen er modtaget, ikke at containerne kører.
-34. Ejeren, altså hvem der skal vedligeholde stacken. Åbn stacken, og find
+19. Ejeren, altså hvem der skal vedligeholde stacken. Åbn stacken, og find
     **Ownership**; den står på **Administrators** fra start. Hører løsningen til en forvaltning,
     vælger du **Restricted**, vælger samme forvaltnings team som på kilden i
-    trin 23, og klikker **Update ownership**. Kilden og stacken skal have
+    trin 8, og klikker **Update ownership**. Kilden og stacken skal have
     samme ejer; ellers kan forvaltningen se stacken, men ikke den kilde den
     kommer fra, eller omvendt. Lad den kun stå på **Administrators**, hvis
     det er Portainers administratorer der skal vedligeholde stacken.
 
-## Del 5 — Tjek
+## Del 3 — Tjek
 
-35. Stacken står som kørende, og hver service har en container i *running*.
+20. Stacken står som kørende, og hver service har en container i *running*.
     Står en i *created* eller genstarter den, så læs containerens log først
     og stackens log dernæst. Loginfejl mod `ghcr.io` er registryet fra
-    trin 31; en manglende fil er stien fra trin 29.
-36. Containerens log viser `APP_VERSION` ved opstart, og det er versionen
+    trin 16; en manglende fil er stien fra trin 14.
+21. Containerens log viser `APP_VERSION` ved opstart, og det er versionen
     fra compose-filen.
-37. Proxyen finder appen på aliaset fra compose-filen.
-38. Første release: tag og push en version, følg kørslen i Actions, og vent
+22. Proxyen finder appen på aliaset fra compose-filen.
+23. Første release: tag og push en version, følg kørslen i Actions, og vent
     de fem minutter ud. Compose-filen på `main` viser den nye version,
     stacken viser den nye commit, og containerens log viser den nye
     `APP_VERSION`. Vil du ikke vente, gør **Pull and redeploy** på stacken
@@ -164,17 +127,21 @@ eller i hånden derefter; næste release overskriver den.
 Skal appen bag login, så kun én gruppe kan åbne den, fortsætter du i
 `AUTHENTIK.md` og derefter `NGINX-PROXY-MANAGER.md`.
 
-## Når tokenet skal fornys
+## En kilde med sit eget token
 
-Det er det der kommer til at ske om et år, og det er derfor påmindelsen
-fra trin 15 findes.
+Kilder der er oprettet før det fælles login, har deres eget token, typisk kaldt
+`portainer-<app>` i GitHub. Flyt dem over, så de ikke stopper den dag
+tokenet udløber:
 
-1. Lav et nyt token i GitHub som i del 2, med samme navn og et løbenummer,
-   fx `portainer-<app>-2`.
-2. Åbn kilden under **App Delivery → Sources**, og skift **Password** til
-   det nye token. Kilden gemmes; stacken rører du ikke.
-3. Slet det gamle token i GitHub, når kilden har pollet én gang uden fejl.
+1. Åbn kilden under **App Delivery → Sources**, og vælg det fælles login i
+   stedet for brugernavn og adgangskode. Kilden gemmes; stacken rører du
+   ikke.
+2. Slet det gamle token i GitHub, når kilden har pollet én gang uden fejl.
 
-Registryets token udløber også, og det rammer alle apps på én gang; det
-ejer den der administrerer Portainer. Spørg hvornår det udløber, så I ikke
-begge bliver overraskede samme dag.
+## Når det delte login udløber
+
+Tokenet bag det fælles login udløber, og når det gør, stopper udrulningerne
+stille for alle apps på én gang: Actions er grøn, Portainer henter bare
+ikke noget nyt, og ingen får besked. Det ejer den der administrerer
+Portainer, ligesom registryets token. Fornyelsen sker ét sted, og alle
+kilder følger med. Spørg hvornår de to udløber, hvis du vil vide det.

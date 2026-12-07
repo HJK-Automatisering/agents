@@ -107,7 +107,7 @@ Nøglen er en lang tilfældig værdi som kun stacken og proxy-værten kender.
 Hvordan den skiftes senere, står til sidst i guiden.
 
 1. Åbn stacken `<app>` i Portainer, og se på variablerne. Står
-   `<nøglens navn>` der allerede med en værdi fra trin 30 i `PORTAINER.md`, er
+   `<nøglens navn>` der allerede med en værdi fra trin 15 i `PORTAINER.md`, er
    det `<nøglen>`. Gå så videre til del 2.
 2. Ellers: lav nøglen. Kør i PowerShell, én linje ad gangen:
 

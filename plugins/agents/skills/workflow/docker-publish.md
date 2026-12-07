@@ -1,6 +1,6 @@
 ---
 navn: docker-publish
-skabelon-version: 8
+skabelon-version: 9
 formål: Linter compose-filen, bygger og signerer et container-image til GitHub Packages når der pushes et versionstag, og skriver den nye version ind i compose-filen på main så Portainer udruller den
 foreslå-ja-når: projektets dokument siger at projektet leveres som container-image eller kører på en Docker- eller Portainer-vært
 filer:
@@ -215,13 +215,13 @@ Et registry-token udløber. Når det gør, fejler pull ved næste release med en
 
 ### 2. Git-adgang — Portainer skal kunne læse app-repoet
 
-App-repoet er privat, så Portainer skal have et token til at hente det. Tokenet sidder på en **Git-kilde** under *App Delivery → Sources*, én pr. app, og bruges kun til at læse, aldrig til at skrive.
+App-repoet er privat, så Portainer skal have et token til at hente det. Tokenet er fælles for organisationen: et delt login i Portainer, med kun læseadgang til organisationens repos. Det ejes af den der administrerer Portainer, ligesom registryet. Du laver intet token.
 
-- Lav et token i GitHub med **læseadgang til app-repoets indhold** og intet andet: et fine-grained token med *Contents: Read-only* på netop det repo, med organisationen som resource owner. Et klassisk token med `repo` giver langt mere end nødvendigt. Kald det `portainer-<app>`, så kilde og token kan findes ud fra hinanden.
-- Opret kilden med app-repoets adresse på formen `https://github.com/<org>/<app-repo>`, *GitHub* som provider, dit GitHub-brugernavn og tokenet som adgangskode. Slå polling til på kilden med `5m`; stacken arver det.
-- Klikkene står i `PORTAINER.md` i plugin-repoet, med GitHubs tokenformular trin for trin.
+- Opret en **Git-kilde** under *App Delivery → Sources*, én pr. app, med app-repoets adresse på formen `https://github.com/<org>/<app-repo>` og *GitHub* som provider, og vælg det fælles login. Slå polling til på kilden med `5m`; stacken arver det.
+- Står det fælles login ikke til valg, eller fejler kilden med en adgangsfejl, er repoet ikke dækket af login'et. Det retter den der administrerer Portainer.
+- Klikkene står i `PORTAINER.md` i plugin-repoet.
 
-Tokenet udløber, og når det gør, stopper polling stille. Stacken kører videre på den version den har, men nye releases udrulles ikke, og Actions er grøn. Sæt en påmindelse i kalenderen når tokenet laves, og noter datoen sammen med registry-tokenets.
+Det delte token udløber, og når det gør, stopper polling stille for alle apps på én gang. Stackene kører videre på den version de har, men nye releases udrulles ikke, og Actions er grøn. Fornyelsen sker ét sted, og alle kilder følger med; udløbsdatoen holdes af den der administrerer Portainer, sammen med registry-tokenets.
 
 ### 3. Stacken
 
@@ -264,7 +264,7 @@ Portainer melder ikke tilbage til GitHub. Udebliver en udrulning, er det altid s
 
 | Symptom | Se efter |
 |---|---|
-| Compose-filen på `main` er opdateret, stacken ikke — også efter intervallet | Polling slået fra på kilden, *Repository reference* peger ikke på `refs/heads/main`, eller Git-tokenet er udløbet. Stackens log siger det sidste |
+| Compose-filen på `main` er opdateret, stacken ikke — også efter intervallet | Polling slået fra på kilden, *Repository reference* peger ikke på `refs/heads/main`, eller tokenet bag det fælles login er udløbet — så rammer det alle apps på én gang. Stackens log siger det sidste |
 | Stacken viser den nye commit, men containeren kører den gamle version | Pull fejlede. Registry-tokenet er udløbet, eller pakken er privat uden at tokenets bruger har adgang — se forudsætning 8. Stackens log viser loginfejlen |
 | Appen starter, men fejler på databasen eller en ekstern tjeneste | En variabel mangler på stacken eller er stavet anderledes end i `${NØGLE}`. Sammenlign med `.env.example` |
 | Databasen er tom efter skiftet til Git-stack | Stacken fik et nyt navn, og volumes blev oprettet forfra. Stop den, og opret den igen med det gamle navn; de gamle volumes står der stadig |
