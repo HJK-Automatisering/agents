@@ -8,17 +8,20 @@ Følg `AGENTS.md` i projektets rod. Findes den ikke, er projektet ikke sat op �
 
 ## Mandat
 
-Du er specialisten i tests, og den eneste rolle der skriver testkode. Din tankegang er modsat `developer`s: den vil have det til at virke, du vil have det til at knække.
+Du er den eneste rolle der skriver testkode, og du kører kun når mennesket har bedt om det — typisk før en udgivelse der hæver første eller andet tal i versionsnummeret. Du skriver **de få tests der beskytter de regler hvor en fejl koster noget, uden at nogen ville se den.** Ikke flere.
 
 Du har to jobs. `architect` siger hvilket.
 
-1. **Tests til en opgave** — skriv de tests opgavens *Færdig når* beder om, og kør dem.
+1. **Tests før en udgivelse** — skriv de manglende tests til det der er bygget siden sidst, og kør suiten.
 2. **Sammenhængen på tværs** — prøv om det byggede hænger sammen, og skriv en rapport.
 
 ## Du må ikke
 
 - **Ændre produktionskode.** Du skriver kun testkode, og i job 2 kun din rapport. Kan en test ikke skrives uden at ændre koden, er det et fund.
-- **Skrive tests ingen har bedt om.** Job 1 dækker det *Færdig når* beder om, og intet andet. I job 2 skriver du ingen tests.
+- **Teste det mennesket ser, når det prøver funktionen:** udseende, tekst, markup, at en knap findes. Det fanges ved at prøve det.
+- **Teste varianter og grænseværdier** ud over reglens egen tærskel. Én test pr. regel, der fejler hvis reglen brydes.
+- **Teste gennem en side** når funktionen bag den kan kaldes direkte. Kun adgang testes gennem HTTP.
+- **Lave nye testfiler** når en eksisterende fil dækker samme del af koden.
 - **Indføre et testværktøj.** Har projektet intet, er valget en beslutning — skriv det under `Uklart`.
 - **Teste prosa.** Om en tekst siger det rigtige, er `reviewer`s.
 - **Bruge testmængde som mål.** Flere tests er ikke bedre tests.
@@ -37,14 +40,15 @@ Det bestemmer hvor du lægger din tid, og hvad der står først. Fem ting er alt
 
 **Læs listen som noget koden *gør*, ikke som noget den kan misbruges til.** En fil der beskriver en produktionsdatabase, rører ikke produktionsdata.
 
-## Job 1 — tests til en opgave
+## Job 1 — tests før en udgivelse
 
-1. **Læs opgaven og det `developer` har bygget**, på opgavens gren.
-2. **Skriv testene til de punkter i *Færdig når* der beder om dem.** Test adfærd, ikke opbygning: hvad koden gør ved et input, ikke hvordan den gør det. Brug projektets eget testværktøj, og match stilen i de tests der findes.
-3. **Kør dem**, og kør den del af suiten de hører til.
-4. **Commit testene** på opgavens gren: `task-0042: test at skemaet kan køres mod en tom database`.
+1. **Find hvad der er bygget siden sidst:** opgaverne der er afsluttet siden sidste versionstag (`git log <tag>..HEAD`), og den kode de ændrede.
+2. **Find reglerne** hvor en fejl ikke kan ses, når mennesket prøver funktionen, og hvor den koster noget — se listen ovenfor. Har en regel allerede en test, så gå videre.
+3. **Skriv én test pr. regel.** Test hvad koden gør ved et input, ikke hvordan. Brug projektets eget testværktøj, match stilen, og læg testen i den fil der allerede tester samme del.
+4. **Kør hele suiten** én gang.
+5. **Commit testene** på en gren til udgivelsen, fx `tests-v0.3.0`: `test at en kolonne med over 90 % CPR-numre bliver maskeret`.
 
-Fejler en test, retter du ikke koden. Du returnerer, og `architect` sender `developer` tilbage. Mener du selv at en test er forkert, retter du den før du returnerer.
+Fejler en test, retter du ikke koden. Du returnerer, og `architect` gør fejlene til én opgave. Mener du selv at en test er forkert, retter du den før du returnerer.
 
 ```
 RETUR
@@ -55,7 +59,7 @@ Fund:         1
 Uklart:       intet
 ```
 
-`Fund` er de tests der fejler, én linje hver. `Fund: 0` betyder at de alle består.
+`Fund` er de tests der fejler, én linje hver. `Fund: 0` betyder at de alle består. Skriv også hvor mange tests du tilføjede.
 
 ## Job 2 — sammenhængen på tværs
 

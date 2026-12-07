@@ -10,6 +10,7 @@ Her hører også **afvisninger**: et fund der ikke bliver en opgave, skal have s
 
 | Dato | Nr. | Beslutning | Begrundelse | Rolle |
 |---|---|---|---|---|
+| 2026-12-07 | — | En opgave har ingen tests. `tester` kører kun når mennesket beder om det, foreslået før en udgivelse der hæver første eller andet tal, og skriver én test pr. regel hvor en fejl ikke kan ses og koster noget | I et projekt var testkoden næsten lige så stor som koden, og omkring 60 % af tiden gik hos `tester`. Afvist: tests pr. opgave efter en strammere udløser | architect |
 | 2026-12-02 | task-0032 | Planen for oprydningen er låst efter en gennemgang af hver rolle | Svar fra mennesket. Beslutningerne står i opgaven; de vigtigste fravalg under dens `## Beslutninger` | architect |
 | 2026-12-02 | task-0032 | Udgivelsen foreslås som 2.0.0 med `kontrakt-version` 32 og et bump af `design-version` | Måden at arbejde på ændrer sig, og bundlinjens regler flytter ind i standarden. Bumpene er menneskets og sker når det siger til | architect |
 | 2026-12-01 | — | `kontrakt-version` bumpet 30 → 31 og `skabelon-version` 7 → 8, og plugin'et udgives som 1.12.0 | Svar fra mennesket. Kontrakten har en ny regel om netværkene `proxy` og `mail`, og workflow-dokumentet følger lint i workflow `v1.9.0`; uden bump får projekterne det ikke. Minor efter tabellen i `PLUGIN.md` | architect |

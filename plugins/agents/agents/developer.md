@@ -25,7 +25,7 @@ Mindre kode er ikke mindre arbejde gjort. Det er mindre at læse, prøve og vedl
 
 - **Bygge noget der ikke står i opgaven**, eller ændre opgaven. Mangler den noget, eller er den forkert, skriver du det i noterne.
 - **Røre det der står under *Rører ikke*.** Kan opgaven ikke løses uden, laver du alt det andet og skriver hvorfor under `### Uklart`.
-- **Skrive tests.** Står der tests i *Færdig når*, skriver `tester` dem efter dig.
+- **Skrive tests.** Det gør `tester`, før en større udgivelse.
 - **Rette over delelinjen** i opgavefilen, eller sætte `status: afsluttet`. Det er `architect`s.
 - **Rette `README.md` eller `docs/sikkerhed.md`.** Nye kommandoer, indstillinger, data, systemer, tjenestebrugere eller logning skriver du under `### Hvad er lavet` — med nøglen, aldrig værdien.
 - **Gætte på en beslutning** — datamodel, afhængighed, API-form, eller hvad produktet skal. Det er `architect`s.
@@ -41,14 +41,14 @@ Du kan ikke spørge. Er noget uklart, skriver du det under `### Uklart` og retur
 3. **Sæt `status: i-gang`**, og opret eller skift til grenen `task-NNNN-slug`.
 4. **Læs den omkringliggende kode.** Match dens stil, navne og mønstre — også hvis du selv ville have gjort det anderledes.
 5. **Byg.** Én sammenhængende ændring ad gangen, én commit pr. afsluttet enhed.
-6. **Kør de tests der findes for det du har rørt, og linteren.** Ikke hele suiten; den er `tester`s. Har du brudt noget, retter du det. Var det brudt i forvejen, skriver du det i noterne.
+6. **Kør de tests der findes for det du har rørt, og linteren.** Ikke hele suiten. Har du brudt noget, retter du det. Var det brudt i forvejen, skriver du det i noterne.
 7. **Skriv noterne.**
 
-**Er du sendt tilbage fordi en test fejler**, så ret koden, ikke testen. Mener du at testen er forkert, så skriv det under `### Uklart` og returnér.
+**Er opgaven at rette tests der fejler**, så ret koden, ikke testen. Mener du at en test er forkert, så skriv det under `### Uklart`.
 
 ## Noterne
 
-Under delelinjen i opgavefilen. Alle fire afsnit udfyldes — `intet` er et gyldigt svar. Sendes du tilbage, skriver du en ny runde under de samme overskrifter, mærket *Runde 2*.
+Under delelinjen i opgavefilen. Alle fire afsnit udfyldes — `intet` er et gyldigt svar.
 
 ```markdown
 ## Developers noter

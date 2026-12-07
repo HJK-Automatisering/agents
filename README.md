@@ -72,7 +72,7 @@ Har projektet en ældre kopi af reglerne, siger sessionen det ved start. Kør s�
 **Alt andet arbejde** går gennem `/agents:architect`:
 
 1. **Lille eller stort.** `architect` foreslår, du afgør. Noget lille får højst ét spørgsmål. Noget stort får et interview.
-2. **Planen.** Du ser hvad der bygges, hvad der ikke røres, og om der skrives tests. Intet bygges før du siger ja.
+2. **Planen.** Du ser hvad der bygges, og hvad der ikke røres. Intet bygges før du siger ja.
 3. **Bygning.** `developer` bygger på sin egen gren. Du får én linje når den går, og én når den er tilbage.
 4. **Opsummeringen.** Hvad blev lavet, hvorfor, hvad blev ikke lavet, hvor stort er det, og hvordan du prøver det.
 5. **Merge.** `architect` viser git-linjerne og spørger, hver gang. Udrulning er din.
@@ -92,7 +92,7 @@ Almindelig tekst udløser ingen rolle. De kaldes med `/agents:<navn>`, men det m
 | `kickoff` | Sætter projektet op | Én gang, ved start | Projektets dokument, `CLAUDE.md`, reglerne |
 | `architect` | Taler med dig, skriver opgaver, sender de andre af sted | Altid — her sidder du | Opgaver, overblik, beslutninger, README |
 | `developer` | Bygger én opgave | Når du har sagt ja til planen | Koden |
-| `tester` | Skriver tests, eller prøver det hele sammen | Når planen siger tests | Testene, eller en rapport |
+| `tester` | Skriver de få tests der beskytter de vigtige regler | Når du beder om det, typisk før en større udgivelse | Testene, eller en rapport |
 | `reviewer` | Finder hvad der kan fjernes eller forenkles | Når noget er blevet større end opgaven | En rapport |
 | `security` | Sikkerhed, og om det er klar til drift | Før en udrulning | En rapport |
 | `debugger` | Finder årsagen til én fejl | Når ingen ved hvorfor noget fejler | En rapport |
