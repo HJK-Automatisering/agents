@@ -26,6 +26,37 @@ om en genstart af klienten før den nye udgave er i brug.
 
 ---
 
+## 2.1.0
+
+Kontrakten er bumpet fra version 32 til 33. **Kør `/agents:update` i hvert
+projekt.**
+
+### `tester` kører ikke længere ved hver opgave
+
+Tests tog for meget tid. I et projekt var testkoden næsten lige så stor som
+selve koden, og det meste af udviklingstiden gik hos `tester`.
+
+- **En opgave har ingen tests.** Forløbet er planen, `developer` og
+  opsummeringen. `developer` kører de tests der findes for det den har rørt, og
+  linteren — ikke hele suiten.
+- **`tester` kører kun når du siger ja.** `architect` spørger før en udgivelse
+  der hæver første eller andet tal, fx `0.3.0` eller `1.0.0`. Ved en rettelse som
+  `0.2.1` spørger den ikke.
+- **Én test pr. regel**, og kun hvor en fejl ikke kan ses når du prøver
+  funktionen, og hvor den koster noget: en tærskel, en beregning, data der
+  maskeres eller slettes, adgang. Ikke udseende, tekst eller markup, ingen
+  varianter, og ikke gennem siderne.
+- **Fejlende tests bliver én opgave** til `developer`, ikke runder frem og
+  tilbage.
+
+### Igangværende arbejde
+
+En opgave der står `planlagt` eller `i-gang` med tests i *Færdig når*: testene
+bygges ikke længere med opgaven. Vil du have dem, så sig det til `architect`
+før næste større udgivelse. Eksisterende tests bliver stående.
+
+---
+
 ## 2.0.0
 
 Rollerne er skrevet om, så de laver mindre, og så du kan se hvad der sker.
